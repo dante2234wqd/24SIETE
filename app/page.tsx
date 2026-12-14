@@ -1,7 +1,7 @@
 "use client";
 
-import Landing247Horizontal from "@/components/24siete/landing-247-horizontal";
-import Landing247Mobile from "@/components/24siete/landing-247-mobile";
+import HomeDesktop from "@/components/24siete/home-desktop";
+import HomeMobile from "@/components/24siete/home-mobile";
 import { useIsMobileLayout } from "@/hooks/use-is-mobile-layout";
 import Link from "next/link";
 
@@ -71,11 +71,11 @@ export default function HomePage() {
 
       {isMobile === null ? null : isMobile ? (
         <div className="md:hidden home-mobile-only">
-          <Landing247Mobile />
+          <HomeMobile />
         </div>
       ) : (
         <div className="hidden md:block home-desktop-only">
-          <Landing247Horizontal />
+          <HomeDesktop />
         </div>
       )}
     </>

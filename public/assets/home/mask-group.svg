@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1736" height="1028" viewBox="0 0 1736 1028" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<rect id="Rectangle 49" width="1736" height="1028" fill="#38C305"/>
+<mask id="mask0_0_1520" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1736" height="1028">
+<rect id="Rectangle 48" width="1736" height="1028" fill="#38C305"/>
+</mask>
+<g mask="url(#mask0_0_1520)">
+<path id="Vector" d="M1505 268H278V859H1505V268Z" fill="url(#paint0_radial_0_1520)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_1520" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(891.5 563.838) scale(613.5 541.581)">
+<stop stop-color="#38C305"/>
+<stop offset="1" stop-color="#38C305" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
