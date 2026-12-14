@@ -1,7 +1,5 @@
 // Datos compartidos por la home desktop (home-desktop.tsx) y mobile (home-mobile.tsx).
 
-import type { FormEvent } from "react"
-
 export const MAIL_INFO = "info@24sietealfajor.com.ar"
 export const MAIL_COMERCIAL = "comercial@24sietealfajor.com.ar"
 
@@ -19,19 +17,24 @@ export const HOME_FAQS: { question: string; answer?: string }[] = [
   { question: "¿VENDEN POR MAYOR?" },
 ]
 
-// "Quiero distribuir": los campos del diseño (nombre, comercio, localidad,
-// WhatsApp) no coinciden con los que pide /api/contacto, así que por ahora el
-// envío abre un mail al equipo comercial con los datos cargados.
-export function submitDistribuir(e: FormEvent<HTMLFormElement>) {
-  e.preventDefault()
-  const data = new FormData(e.currentTarget)
-  const get = (k: string) => String(data.get(k) ?? "").trim()
-  const body = [
-    `Nombre y apellido: ${get("nombre")}`,
-    `Comercio: ${get("comercio")}`,
-    `Localidad: ${get("localidad")}`,
-    `WhatsApp: ${get("whatsapp")}`,
-  ].join("\n")
-  const subject = `Quiero distribuir 24SIETE — ${get("comercio")}`
-  window.location.href = `mailto:${MAIL_COMERCIAL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-}
+// "¿De día o de noche?": texto de cada alfajor según el botón elegido.
+// (el del blanco es el del diseño, tal cual)
+export const ALFAJOR_TEXT = {
+  blanco: "Relleno con súper dulce de leche y baño de respostería blanco. ",
+  negro: "Relleno con súper dulce de leche y baño de repostería semiamargo. ",
+} as const
+export type Alfajor = keyof typeof ALFAJOR_TEXT
+
+// Videos que se reproducen al pasar el cursor por las fotos del lanzamiento.
+// Para sumar los que faltan: subir el .mp4 a public/assets/videos y poner la
+// ruta en la foto que corresponda.
+export const GALLERY_VIDEOS = {
+  eventoLanzamiento: "/assets/videos/lanzamiento-1.mp4",
+  granDiaMc: "/assets/videos/lanzamiento-2.mp4",
+  postales: undefined,
+  comunidad: undefined,
+  mascota: undefined,
+  primerMordisco: undefined,
+  prensa: undefined,
+  fabrica: undefined,
+} as Record<string, string | undefined>

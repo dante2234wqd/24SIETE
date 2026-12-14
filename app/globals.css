@@ -709,3 +709,27 @@ select:-webkit-autofill:focus {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
+
+/* ── Home nueva: personajes de la barra "Recorrido del día" ───────────── */
+/* el de la sección activa salta; el resto se balancea suave */
+@keyframes home-char-hop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-26px) rotate(-6deg); }
+  50% { transform: translateY(0) rotate(4deg); }
+  70% { transform: translateY(-10px) rotate(0deg); }
+}
+@keyframes home-char-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg) translateY(-3px); }
+}
+.home-char-active {
+  animation: home-char-hop 1.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.home-char-idle {
+  animation: home-char-sway 3.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-char-active, .home-char-idle { animation: none; }
+}

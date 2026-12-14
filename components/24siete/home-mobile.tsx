@@ -4,7 +4,8 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useMusic } from "./music-provider"
 import { INSTAGRAM_URL } from "./social-links"
-import { HOME_FAQS, MAIL_COMERCIAL, MAIL_INFO, submitDistribuir } from "./home-data"
+import { ALFAJOR_TEXT, HOME_FAQS, MAIL_COMERCIAL, MAIL_INFO, type Alfajor } from "./home-data"
+import { FlipCard, useDistribuirForm } from "./home-fx"
 
 const imgImage12 = "/assets/home/image-1-2.webp";
 const img24Siete = "/assets/home/2-4-siete.webp";
@@ -39,6 +40,8 @@ const imgComponent5 = "/assets/home/component-5-2.svg";
 const imgComponent6 = "/assets/home/component-6-2.svg";
 // trama de puntos del footer: en el Figma mobile son ~2800 vectores sueltos;
 // es el mismo dibujo que el desktop exporta como un solo SVG
+const imgNegroSinCaja = "/assets/home/negro-sin-caja-1.webp";
+const imgPersonajeSeguimos = "/assets/home/personaje-seguimos-1.webp";
 const imgDotsPattern = "/assets/home/manual-de-uso-mascota-2-4-siete-1-2.svg";
 
 // ─────────────────────────────────────────────────
@@ -55,6 +58,9 @@ export default function HomeMobile() {
   const [scale, setScale] = useState(1)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const { isPlaying, toggle } = useMusic()
+  const [alfajor, setAlfajor] = useState<Alfajor>("blanco")
+  const night = alfajor === "negro"
+  const form = useDistribuirForm()
 
   useEffect(() => {
     const update = () => setScale(document.documentElement.clientWidth / STAGE_WIDTH)
@@ -75,6 +81,7 @@ export default function HomeMobile() {
         </div>
       </div>
       <div className="absolute bg-[#4fd417] h-[247px] left-0 top-[166px] w-[402px]" />
+      <div className={`absolute bg-[#0b0d0a] h-[562px] left-0 top-[413px] w-[402px] transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} />
       <button
         type="button"
         onClick={toggle}
@@ -131,26 +138,40 @@ export default function HomeMobile() {
           <img alt="" className="absolute h-[92.36%] left-0 max-w-none top-[0.04%] w-full" src={imgImage} />
         </div>
       </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[25px] not-italic text-[49.07px] text-[color:#0b0d0a] top-[491px] whitespace-nowrap">
+      <div className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[25px] not-italic text-[49.07px] top-[491px] whitespace-nowrap transition-colors duration-700 ${night ? "text-white" : "text-[color:#0b0d0a]"}`}>
         <p className="leading-[54px] mb-0 whitespace-pre">{`¿De día o `}</p>
         <p className="leading-[54px] whitespace-pre">de noche?</p>
       </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-grold-rounded)] h-[43.789px] justify-center leading-[0] left-[28px] not-italic text-[16.52px] text-black top-[643.89px] w-[243.649px]">
-        <p className="leading-[20.211px]">{`Relleno con súper dulce de leche y baño de respostería blanco. `}</p>
+      <div className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-grold-rounded)] h-[43.789px] justify-center leading-[0] left-[28px] not-italic text-[16.52px] top-[643.89px] w-[243.649px] transition-colors duration-700 ${night ? "text-white" : "text-black"}`} aria-live="polite">
+        <p className="leading-[20.211px]">{ALFAJOR_TEXT[alfajor]}</p>
       </div>
-      <div className="absolute bg-white border-[1.123px] border-black border-solid h-[44.912px] left-[30.81px] right-[86px] rounded-[7.86px] shadow-[-2.246px_2.246px_0px_0px_#38c305,-2.246px_2.246px_0px_1.404px_black] top-[561px]" />
-      <div className="absolute bg-[#38c305] h-[30.316px] left-[40.91px] rounded-[5.396px] top-[568.3px] w-[122.947px]" />
-      <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[calc(50%-98.73px)] not-italic text-[15.439px] text-[color:#0b0d0a] text-center top-[calc(50%-1492.59px)] whitespace-nowrap">
-        <p className="leading-[normal]">Blanco, de día</p>
-      </div>
-      <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[calc(50%+40.14px)] not-italic text-[15.439px] text-[color:#0b0d0a] text-center top-[calc(50%-1493.15px)] whitespace-nowrap">
-        <p className="leading-[normal]">NEGRO, DE NEGRO</p>
+      {/* selector de alfajor: blanco (de día) / negro (de noche) */}
+      <div role="radiogroup" aria-label="Elegí tu alfajor" className="absolute bg-white border-[1.123px] border-black border-solid h-[44.912px] left-[30.81px] w-[285.19px] rounded-[7.86px] shadow-[-2.246px_2.246px_0px_0px_#38c305,-2.246px_2.246px_0px_1.404px_black] top-[561px]">
+        <span
+          aria-hidden="true"
+          className="absolute bg-[#38c305] h-[30.316px] rounded-[5.396px] top-[6.17px] w-[122.947px] transition-[left] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)]"
+          style={{ left: night ? 151 : 8.98 }}
+        />
+        {(["blanco", "negro"] as const).map((a, i) => (
+          <button
+            key={a}
+            type="button"
+            role="radio"
+            aria-checked={alfajor === a}
+            onClick={() => setAlfajor(a)}
+            className="absolute top-[6.17px] h-[30.316px] w-[122.947px] cursor-pointer rounded-[5.396px] font-[family-name:var(--font-cubano)] text-[15.439px] leading-[normal] text-[#0b0d0a] uppercase whitespace-nowrap transition-transform duration-150 active:scale-95"
+            style={{ left: i === 0 ? 8.98 : 151 }}
+          >
+            {a === "blanco" ? "Alfajor blanco" : "Alfajor negro"}
+          </button>
+        ))}
       </div>
       <div className="absolute flex h-[293.309px] items-center justify-center left-[17px] top-[654.37px] w-[244.261px]">
         <div className="flex-none rotate-[-5.88deg]">
           <div className="h-[272.449px] relative w-[217.475px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <img alt="" className="absolute h-[100.01%] left-[-14.94%] max-w-none top-0 w-[126.87%]" src={imgFlowBlancoAlta4} />
+              <img alt="" className={`absolute h-[100.01%] left-[-14.94%] max-w-none top-0 w-[126.87%] transition-opacity duration-700 ${night ? "opacity-0" : "opacity-100"}`} src={imgFlowBlancoAlta4} />
+              <img alt="" className={`absolute inset-0 size-full object-contain scale-[1.3] transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} src={imgNegroSinCaja} />
             </div>
           </div>
         </div>
@@ -159,7 +180,8 @@ export default function HomeMobile() {
         <div className="flex-none rotate-[18.78deg]">
           <div className="h-[272.449px] relative w-[217.475px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <img alt="" className="absolute h-[100.01%] left-[-14.94%] max-w-none top-0 w-[126.87%]" src={imgFlowBlancoAlta4} />
+              <img alt="" className={`absolute h-[100.01%] left-[-14.94%] max-w-none top-0 w-[126.87%] transition-opacity duration-700 ${night ? "opacity-0" : "opacity-100"}`} src={imgFlowBlancoAlta4} />
+              <img alt="" className={`absolute inset-0 size-full object-contain scale-[1.3] transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} src={imgNegroSinCaja} />
             </div>
           </div>
         </div>
@@ -335,7 +357,11 @@ export default function HomeMobile() {
           <div className="content-stretch flex flex-col h-[11.387px] items-start pb-[0.407px] pt-[0.813px] relative shrink-0 w-full" />
         </div>
       </div>
-      <form onSubmit={submitDistribuir} className="absolute bg-[white] border-[1.002px] border-[black] border-solid h-[229.525px] left-[63px] rounded-[12.028px] top-[1924px] w-[269.617px]">
+      <FlipCard
+        flipped={form.sent}
+        className="absolute h-[229.525px] left-[63px] top-[1924px] w-[269.617px]"
+        front={
+      <form onSubmit={form.onSubmit} className="absolute inset-0 bg-[white] border-[1.002px] border-[black] border-solid rounded-[12.028px]">
         <div className="absolute bg-[#ffffff00] inset-[-1px] rounded-[12.028px] shadow-[-4.009px_4.009px_0px_0px_#42c80c,-4.009px_4.009px_0px_1.253px_black]" />
         <div className="absolute content-stretch flex flex-col items-start left-[15.03px] right-[15.04px] top-[15.04px]">
           <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[13.03px] text-[color:black] w-full">
@@ -369,14 +395,29 @@ export default function HomeMobile() {
           </div>
         </div>
         <div className="absolute content-stretch flex flex-col h-[32.073px] items-start left-[15.03px] pt-[3.007px] top-[180.41px]">
-          <button type="submit" className="cursor-pointer bg-[black] border-[1.002px] border-[black] border-solid content-stretch flex flex-col h-[29.067px] items-center justify-center pb-[8.269px] pt-[7.768px] px-[78.845px] relative rounded-[7.016px] shrink-0">
+          <button type="submit" disabled={form.sending} className="cursor-pointer disabled:cursor-wait bg-[black] border-[1.002px] border-[black] border-solid content-stretch flex flex-col h-[29.067px] items-center justify-center pb-[8.269px] pt-[7.768px] w-[239.5px] relative rounded-[7.016px] shrink-0 transition-transform duration-150 active:-translate-x-[1px] active:translate-y-[1px]">
             <div className="absolute bg-[#ffffff00] h-[29.067px] left-[-1px] right-[-1.92px] rounded-[7.016px] shadow-[-2.005px_2.005px_0px_0px_#42c80c,-2.005px_2.005px_0px_1.253px_black] top-[-1px]" />
             <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[9.021px] text-[color:white] text-center whitespace-nowrap">
-              <p className="leading-[normal]">✦ CONTACTANOS ✦</p>
+              <p className="leading-[normal]">{form.sending ? "ENVIANDO…" : "✦ CONTACTANOS ✦"}</p>
             </div>
           </button>
         </div>
+              {form.status === "error" && (
+          <p role="alert" className="absolute left-[15.03px] right-[15.04px] top-[213px] font-[family-name:var(--font-grold-rounded)] font-bold text-[7.5px] leading-[8.5px] text-[#c81414]">
+            {form.error}
+          </p>
+        )}
       </form>
+        }
+        back={
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-[6px] bg-[white] border-[1.002px] border-[black] border-solid rounded-[12.028px] px-[18px] text-center">
+            <div className="absolute bg-[#ffffff00] inset-[-1px] rounded-[12.028px] shadow-[-4.009px_4.009px_0px_0px_#42c80c,-4.009px_4.009px_0px_1.253px_black]" />
+            <img alt="" src={imgPersonajeSeguimos} className="home-char-active relative size-[88px] object-contain" />
+            <p className="relative font-[family-name:var(--font-cubano)] text-[19px] leading-[20px] text-black uppercase">¡Formulario enviado!</p>
+            <p className="relative font-[family-name:var(--font-grold-rounded)] font-bold text-[11px] leading-[14px] text-black">Te estaremos contactando a la brevedad.</p>
+          </div>
+        }
+      />
       <div className="absolute flex h-[912px] items-center justify-center left-[-14px] top-[2243px] w-[427px]">
         <div className="flex-none rotate-90">
           <div className="bg-black h-[427px] relative w-[912px]" />
