@@ -126,6 +126,13 @@ export default function HomeDesktop() {
     return () => container.removeEventListener("wheel", onWheel)
   }, [])
 
+  useEffect(() => {
+    const id = location.hash.slice(1)
+    if (!scale || !(id in SECTION_X)) return
+    containerRef.current?.scrollTo({ left: SECTION_X[id] * scale })
+    history.replaceState(null, "", "/")
+  }, [scale])
+
   const goTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault()
     containerRef.current?.scrollTo({ left: SECTION_X[id] * (scale ?? 1), behavior: "smooth" })

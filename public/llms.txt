@@ -16,8 +16,7 @@
 ## Dónde comprar
 
 - La tienda online llega pronto.
-- Puntos de venta: https://www.alfajor24siete.com.ar/donde-estamos
-- Comercios que quieren vender 24SIETE: formulario "Quiero distribuir" en https://www.alfajor24siete.com.ar o https://www.alfajor24siete.com.ar/activate
+- Comercios que quieren vender 24SIETE: formulario "Quiero distribuir" en https://www.alfajor24siete.com.ar/#distribui
 
 ## Contacto
 
@@ -29,6 +28,6 @@
 ## Páginas
 
 - [Inicio](https://www.alfajor24siete.com.ar/)
-- [Preguntas frecuentes](https://www.alfajor24siete.com.ar/faqs)
-- [¿Dónde estamos?](https://www.alfajor24siete.com.ar/donde-estamos)
-- [Hablanos](https://www.alfajor24siete.com.ar/activate)
+- [Quiero distribuir](https://www.alfajor24siete.com.ar/#distribui)
+- [Preguntas frecuentes](https://www.alfajor24siete.com.ar/#ayuda)
+- [Política de privacidad](https://www.alfajor24siete.com.ar/privacidad)

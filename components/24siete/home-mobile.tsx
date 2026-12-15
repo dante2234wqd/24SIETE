@@ -87,6 +87,14 @@ export default function HomeMobile() {
     return () => window.removeEventListener("resize", update)
   }, [])
 
+  useEffect(() => {
+    const st = STOPS.find((s) => `#${s.id}` === location.hash)
+    const el = stageRef.current
+    if (!scale || !st || !el) return
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + st.y * scale - MOBILE_BAR_H })
+    history.replaceState(null, "", "/")
+  }, [scale])
+
   return (
     <>
     <MobileDayBar stops={STOPS} stageRef={stageRef} scale={scale ?? 1} stageHeight={STAGE_HEIGHT} />

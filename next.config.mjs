@@ -6,9 +6,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // la landing ahora vive en "/": la URL vieja redirige de forma permanente (308)
+  // rutas de la web vieja: 301 a la sección equivalente de la landing
   async redirects() {
-    return [{ source: '/landing', destination: '/', permanent: true }]
+    return [
+      ['/landing', '/'],
+      ['/donde-estamos', '/'],
+      ['/faqs', '/#ayuda'],
+      ['/activate', '/#distribui'],
+      ['/hablanos', '/#distribui'],
+    ].map(([source, destination]) => ({ source, destination, statusCode: 301 }))
   },
 }
 
