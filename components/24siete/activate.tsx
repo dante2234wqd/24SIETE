@@ -313,7 +313,7 @@ export default function Activate() {
               gap: 30,
             }}
           >
-            <h1
+            <h2
               style={{
                 ...enter(),
                 fontFamily: "var(--font-cubano), 'Impact', 'Arial Black', sans-serif",
@@ -327,7 +327,7 @@ export default function Activate() {
               }}
             >
               MENSAJE ENVIADO
-            </h1>
+            </h2>
 
             <div
               style={{

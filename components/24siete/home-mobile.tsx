@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useMusic } from "./music-provider"
 import { INSTAGRAM_URL } from "./social-links"
+import { track } from "@/lib/track"
 import { TIPOS_COMERCIO } from "@/lib/contact-validation"
 import { ALFAJOR_TEXT, GALLERY_VIDEOS, HOME_FAQS, MAIL_COMERCIAL, MAIL_INFO, type Alfajor } from "./home-data"
 import { avisarTienda, FlipCard, HoverEmojis, MobileDayBar, MOBILE_BAR_H, PlayButton, SoonToast, TipoSelect, useDistribuirForm, useSaludo, VideoPopup, type MobileStop } from "./home-fx"
@@ -134,14 +135,14 @@ export default function HomeMobile() {
           </div>
         </div>
       </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] h-[167.9px] justify-center leading-[0] left-[33px] not-italic text-[0px] text-white top-[221.02px] tracking-[-0.3932px] uppercase w-[230px] whitespace-pre-wrap">
-        <p className="mb-0 text-[49.067px] text-black">
+      <h2 className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] h-[167.9px] justify-center leading-[0] left-[33px] not-italic text-[0px] text-white top-[221.02px] tracking-[-0.3932px] uppercase w-[230px] whitespace-pre-wrap">
+        <span className="block mb-0 text-[49.067px] text-black">
           <span className="leading-[30.67px]">cuando</span>
           <span className="leading-[42.467px]">{` `}</span>
-        </p>
-        <p className="leading-[45.612px] mb-0 text-[49.067px] text-black">{`te pinte `}</p>
-        <p className="leading-[59.374px] text-[69.205px]">estoy</p>
-      </div>
+        </span>
+        <span className="block leading-[45.612px] mb-0 text-[49.067px] text-black">{`te pinte `}</span>
+        <span className="block leading-[59.374px] text-[69.205px]">estoy</span>
+      </h2>
       <button type="button" onClick={avisarTienda} aria-label="Lo quiero ya" className="absolute cursor-pointer bg-white border-[1.426px] border-black border-solid inset-[352.47px_168.37px_3771px_36.8px] rounded-[6.656px] shadow-[-1.902px_1.902px_0px_0px_#38c305,-1.902px_1.902px_0px_1.189px_#231f20]" />
       <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute pointer-events-none flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[calc(50%-66.89px)] not-italic text-[13.669px] text-black text-center top-[calc(50%-1709.78px)] tracking-[0.6835px] uppercase w-[109.627px]">
         <p className="leading-[19.137px]">lo quiero ya</p>
@@ -158,14 +159,14 @@ export default function HomeMobile() {
       </div>
       <div className="absolute h-[168.802px] left-[212px] top-[140px] w-[174px]">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="" className="absolute h-[92.36%] left-0 max-w-none top-[0.04%] w-full" src={imgImage} />
+          <img alt="Alfajores 24SIETE negro y blanco con dulce de leche" className="absolute h-[92.36%] left-0 max-w-none top-[0.04%] w-full" src={imgImage} />
         </div>
       </div>
-      <div className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[25px] not-italic text-[49.07px] top-[491px] whitespace-nowrap transition-colors duration-700 ${night ? "text-white" : "text-[color:#0b0d0a]"}`}>
-        <p className="leading-[54px] mb-0 whitespace-pre">{`¿De día o `}</p>
-        <p className="leading-[54px] whitespace-pre">de noche?</p>
+      <h2 className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[25px] not-italic text-[49.07px] top-[491px] whitespace-nowrap transition-colors duration-700 ${night ? "text-white" : "text-[color:#0b0d0a]"}`}>
+        <span className="block leading-[54px] mb-0 whitespace-pre">{`¿De día o `}</span>
+        <span className="block leading-[54px] whitespace-pre">de noche?</span>
         <HoverEmojis src="/lottie/lottie.json" hovered size={20} />
-      </div>
+      </h2>
       <div className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-grold-rounded)] h-[43.789px] justify-center leading-[0] left-[28px] not-italic text-[16.52px] top-[643.89px] w-[243.649px] transition-colors duration-700 ${night ? "text-white" : "text-black"}`} aria-live="polite">
         <p className="leading-[20.211px]">{ALFAJOR_TEXT[alfajor]}</p>
       </div>
@@ -203,11 +204,11 @@ export default function HomeMobile() {
             </div>
           </div>
           <div className="absolute h-[107px] left-0 top-[26.44px] w-[183px]">
-            <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-0 not-italic text-[0px] text-white top-[53.5px] whitespace-nowrap">
-              <p className="leading-[53.024px] mb-0 text-[49.07px] text-black">SOMOS</p>
-              <p className="leading-[53.024px] text-[49.07px] text-[color:#42c80c]">24SIETE</p>
+            <h2 className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-0 not-italic text-[0px] text-white top-[53.5px] whitespace-nowrap">
+              <span className="block leading-[53.024px] mb-0 text-[49.07px] text-black">SOMOS</span>
+              <span className="block leading-[53.024px] text-[49.07px] text-[color:#42c80c]">24SIETE</span>
               <HoverEmojis src="/lottie/carafeliz.json" hovered size={20} />
-            </div>
+            </h2>
           </div>
           <div className="absolute h-[35.375px] left-[-4px] top-[141.84px] w-[265.121px]">
             <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-grold-rounded)] justify-center leading-[0] left-0 not-italic text-[16.52px] text-black top-[35px] w-[245px]">
@@ -254,7 +255,7 @@ export default function HomeMobile() {
             <div className="absolute content-stretch flex h-[91.773px] items-end left-[25.1px] top-[11.22px]">
               <div className="h-[76.468px] max-h-[76.4697036743164px] max-w-[104.27932739257812px] relative shrink-0 w-[104.277px]">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaEnElGym} />
+                  <img alt="Mascota de 24SIETE en el gym" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaEnElGym} />
                 </div>
               </div>
             </div>
@@ -273,7 +274,7 @@ export default function HomeMobile() {
             <div className="absolute content-stretch flex h-[91.773px] items-end left-[42.44px] top-[11.22px]">
               <div className="h-[91.773px] max-h-[91.77274322509766px] max-w-[69.59603118896484px] relative shrink-0 w-[69.596px]">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConElBajon} />
+                  <img alt="Mascota de 24SIETE con el bajón" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConElBajon} />
                 </div>
               </div>
             </div>
@@ -292,7 +293,7 @@ export default function HomeMobile() {
             <div className="absolute content-stretch flex h-[91.768px] items-center left-[11.22px] right-[11.22px] top-[11.22px]">
               <div className="aspect-[258.9987487792969/97.98371124267578] flex-[1_0_0] min-w-px relative">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConFiaca} />
+                  <img alt="Mascota de 24SIETE con fiaca" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConFiaca} />
                 </div>
               </div>
             </div>
@@ -311,7 +312,7 @@ export default function HomeMobile() {
             <div className="absolute content-stretch flex h-[91.774px] items-end left-[38.38px] top-[11.22px]">
               <div className="h-[86.668px] max-h-[86.67420959472656px] max-w-[77.71770477294922px] relative shrink-0 w-[77.712px]">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaTentada} />
+                  <img alt="Mascota de 24SIETE tentada" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaTentada} />
                 </div>
               </div>
             </div>
@@ -339,10 +340,10 @@ export default function HomeMobile() {
             </div>
           </div>
           <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[22.49px]">
-            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[0px] text-[color:black] w-full">
-              <p className="leading-[46px] mb-0 text-[49.07px] text-white">DISTRIBUÍ</p>
-              <p className="leading-[46px] text-[49.07px]">24SIETE</p>
-            </div>
+            <h2 className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[0px] text-[color:black] w-full">
+              <span className="block leading-[46px] mb-0 text-[49.07px] text-white">DISTRIBUÍ</span>
+              <span className="block leading-[46px] text-[49.07px]">24SIETE</span>
+            </h2>
           </div>
           <div className="absolute content-stretch flex flex-col items-start left-[0.41px] max-w-[195.20782470703125px] pb-[0.305px] top-[126.42px] w-[195.208px]">
             <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[16.52px] text-[color:black] w-[277px]">
@@ -446,15 +447,15 @@ export default function HomeMobile() {
         </div>
       </div>
       <img alt="" className="absolute h-[912px] left-[-14px] max-w-none object-cover pointer-events-none top-[2243px] w-[427px]" src={imgFondoPuntos} />
-      <div className="absolute left-[25px] top-[2272px] w-fit font-[family-name:var(--font-cubano)] leading-[46px]">
-        <p className="text-[62.86px] text-[#42c80c]">24SIETE</p>
-        <p className="text-[49.07px] text-white">en la calle</p>
+      <h2 className="absolute left-[25px] top-[2272px] w-fit font-[family-name:var(--font-cubano)] leading-[46px]">
+        <span className="block text-[62.86px] text-[#42c80c]">24SIETE</span>
+        <span className="block text-[49.07px] text-white">en la calle</span>
         <HoverEmojis src="/lottie/ojos.json" hovered size={20} />
-      </div>
+      </h2>
       <div className="absolute left-[25px] right-[25px] top-[2392px] grid h-[690px] grid-cols-2 grid-rows-6 gap-[10px]">
         {CALLE.map((c) => (
           <div key={c.label} className={`relative -rotate-1 overflow-clip rounded-[10px] border-[1px] border-solid border-black bg-black shadow-[-3px_3px_0px_0px_#42c80c,-3px_3px_0px_1px_black] ${c.area ?? ""}`}>
-            <img alt="" src={c.img} className="pointer-events-none absolute inset-0 size-full max-w-none object-cover" />
+            <img alt={c.label.replace("✦ ", "")} src={c.img} className="pointer-events-none absolute inset-0 size-full max-w-none object-cover" />
             {c.video && <PlayButton onClick={() => setVideo(c.video ?? null)} />}
             <p className="absolute bottom-[6px] left-[6px] rounded-full border-[0.5px] border-solid border-black bg-white px-[7px] py-[4px] font-[family-name:var(--font-cubano)] text-[7px] leading-none whitespace-nowrap text-black drop-shadow-[-1.5px_1.5px_0px_black]">{c.label}</p>
           </div>
@@ -469,11 +470,11 @@ export default function HomeMobile() {
         <img alt="" src={imgAssetsEstrellas023} className="pointer-events-none absolute left-[18px] top-[0.5px] h-[25.522px] w-[22.573px]" />
         <img alt="" src={imgAssetsEstrellas023} className="pointer-events-none absolute right-[18px] top-[0.5px] h-[25.522px] w-[22.573px]" />
       </button>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[26px] not-italic text-[49.07px] text-black top-[3247px] w-fit whitespace-pre-wrap">
-        <p className="leading-[57px] mb-0">{`¿Dudas a `}</p>
-        <p className="leading-[57px]">las 3 AM?</p>
+      <h2 className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[26px] not-italic text-[49.07px] text-black top-[3247px] w-fit whitespace-pre-wrap">
+        <span className="block leading-[57px] mb-0">{`¿Dudas a `}</span>
+        <span className="block leading-[57px]">las 3 AM?</span>
         <HoverEmojis src="/lottie/mirarconlente.json" hovered size={20} />
-      </div>
+      </h2>
       <div className="absolute content-stretch flex flex-col gap-[5.551px] items-start left-[28px] right-[34px] top-[3326px]">
         {HOME_FAQS.map((faq, i) => {
           const isOpen = openFaq === i
@@ -532,7 +533,7 @@ export default function HomeMobile() {
                 <div className="content-stretch flex flex-col h-[42.593px] items-center justify-center relative shrink-0">
                   <div className="flex items-center justify-center relative shrink-0 size-[42.593px]">
                     <div className="flex-none rotate-2">
-                      <a className="bg-white border-[#231f20] border-[length:1.211px] border-solid content-stretch cursor-pointer flex items-center justify-center relative rounded-[12.112px] size-[41.18px]" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Seguinos en Instagram">
+                      <a className="bg-white border-[#231f20] border-[length:1.211px] border-solid content-stretch cursor-pointer flex items-center justify-center relative rounded-[12.112px] size-[41.18px]" href={INSTAGRAM_URL} onClick={() => track("social_click", { network: "instagram" })} target="_blank" rel="noopener noreferrer" aria-label="Seguinos en Instagram">
                         <div className="-translate-x-1/2 -translate-y-1/2 absolute bg-[#ffffff00] left-[calc(50%+0.41px)] rounded-[12.112px] shadow-[-2.422px_2.422px_0px_0px_#38d430,-2.422px_2.422px_0px_1.514px_#231f20] size-[41.181px] top-[calc(50%+0.41px)]" />
                         <div className="max-w-[41.18042755126953px] relative shrink-0 size-[21.803px]">
                           <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgComponent2} />

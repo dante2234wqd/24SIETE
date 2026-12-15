@@ -8,6 +8,7 @@ import { createPortal } from "react-dom"
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode, type RefObject } from "react"
 import { LottieOverlay } from "./hover-title"
 import { CODIGO_TIPO, MAIL_COMERCIAL, WHATSAPP_BOT } from "./home-data"
+import { track, trackLead } from "@/lib/track"
 
 const STAR = "/assets/home/assets-estrellas-0-2-1.webp"
 
@@ -17,7 +18,10 @@ const STAR = "/assets/home/assets-estrellas-0-2-1.webp"
 // el cursor se levanta (la sombra crece) y las estrellas giran; al hacer
 // click se "hunde" sobre la sombra.
 const SOON_EVENT = "24siete-tienda-pronto"
-export const avisarTienda = () => window.dispatchEvent(new Event(SOON_EVENT))
+export const avisarTienda = () => {
+  track("tienda_click")
+  window.dispatchEvent(new Event(SOON_EVENT))
+}
 
 export function SoonToast() {
   const [visible, setVisible] = useState(false)
@@ -149,6 +153,7 @@ export function PlayButton({ onClick }: { onClick: () => void }) {
 export function VideoPopup({ src, onClose }: { src: string | null; onClose: () => void }) {
   useEffect(() => {
     if (!src) return
+    track("video_play", { video_url: src })
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
@@ -263,7 +268,7 @@ export function EmojiHoverArea({
 }) {
   const [hovered, setHovered] = useState(false)
   return (
-    <div
+    <h2
       className={className}
       style={style}
       onMouseEnter={() => setHovered(true)}
@@ -271,7 +276,7 @@ export function EmojiHoverArea({
     >
       {children}
       <HoverEmojis src={emoji} hovered={hovered} size={size} />
-    </div>
+    </h2>
   )
 }
 
@@ -659,6 +664,8 @@ export function useDistribuirForm() {
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; errores?: Record<string, string> }
       if (res.ok && json.ok) {
         setStatus("sent")
+        trackLead("quiero_distribuir", data.tipo)
+        track("whatsapp_click", { tipo_comercio: data.tipo })
         const texto = `¡Hola! Vengo de la web de 24SIETE y quiero sumarme como ${data.tipo.toLowerCase()}. Soy ${data.nombre.trim()} de ${data.comercio.trim()}, de ${data.localidad.trim()}. ${CODIGO_TIPO[data.tipo]}`
         window.location.href = `https://wa.me/${WHATSAPP_BOT}?text=${encodeURIComponent(texto)}`
         return

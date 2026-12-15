@@ -13,7 +13,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 const cubano = localFont({
   src: '../public/fonts/Cubano.woff2',
-  display: 'swap',
+  display: 'block',
   variable: '--font-cubano',
 })
 
@@ -30,7 +30,7 @@ const groldRounded = localFont({
       style: 'normal',
     },
   ],
-  display: 'swap',
+  display: 'block',
   variable: '--font-grold-rounded',
 })
 
@@ -66,7 +66,16 @@ const JSON_LD =
             name: '24SIETE',
             url: SITE_URL,
             logo: LOGO_URL,
+            email: 'info@24sietealfajor.com.ar',
             sameAs: [INSTAGRAM_URL],
+            contactPoint: {
+              '@type': 'ContactPoint',
+              contactType: 'sales',
+              email: 'comercial@24sietealfajor.com.ar',
+              telephone: '+54-9-11-3939-1476',
+              areaServed: 'AR',
+              availableLanguage: 'es',
+            },
           },
           {
             '@type': 'WebSite',
@@ -131,20 +140,11 @@ export const metadata: Metadata = {
     siteName: '24SIETE',
     locale: 'es_AR',
     type: 'website',
-    images: [
-      {
-        url: '/icon-512.png',
-        width: 512,
-        height: 512,
-        alt: '24SIETE — Alfajor negro premium',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ['/icon-512.png'],
   },
   robots: {
     index: true,
@@ -176,7 +176,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <body
         className={`${cubano.variable} ${groldRounded.variable} ${sora.variable} font-sans antialiased`}
       >

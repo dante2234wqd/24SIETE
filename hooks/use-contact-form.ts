@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import { trackLead } from "@/lib/track"
 import {
   normalizeEmail,
   normalizeNombre,
@@ -121,6 +122,7 @@ export function useContactForm(idPrefix = "contact") {
         }
         return
       }
+      trackLead("hablanos", values.tipo)
       // éxito: se limpia el formulario y se muestra la confirmación
       setValues(INITIAL)
       setTouched({})

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMeta } from "@/lib/seo"
 import Link from "next/link"
 
 // ─────────────────────────────────────────────────
@@ -7,11 +8,7 @@ import Link from "next/link"
 //  marca, una sola columna de lectura (máx. 720px).
 // ─────────────────────────────────────────────────
 
-export const metadata: Metadata = {
-  // absolute: para que no se le aplique la plantilla "%s | 24SIETE" del layout
-  title: { absolute: "Política de privacidad – 24SIETE" },
-  alternates: { canonical: "/privacidad" },
-}
+export const metadata: Metadata = pageMeta("Política de privacidad", "Cómo 24SIETE recopila, usa y protege los datos que dejás en este sitio.", "/privacidad")
 
 const CONTACT_EMAIL = "hola@alfajor24siete.com.ar"
 

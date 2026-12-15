@@ -3,20 +3,18 @@ import { headers } from "next/headers";
 import Link from "next/link";
 
 // Datos estructurados de los productos, solo en la home. Sin precio, stock,
-// reseñas ni calificaciones: no hay datos confirmados. La imagen muestra los dos
-// paquetes juntos (no hay fotos individuales de cada sabor).
+// reseñas ni calificaciones: no hay datos confirmados.
 const SITE_URL = "https://www.alfajor24siete.com.ar";
-const PRODUCT_IMAGE = `${SITE_URL}/assets/alfajores-blanco-negro.webp`;
 const PRODUCTS_JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
-    { name: "Alfajor negro 24SIETE", description: "Alfajor negro 24SIETE de 70 g." },
-    { name: "Alfajor blanco 24SIETE", description: "Alfajor blanco 24SIETE de 70 g." },
+    { name: "Alfajor negro 24SIETE", description: "Alfajor negro 24SIETE de 70 g, relleno con súper dulce de leche y baño de repostería semiamargo.", image: "2-4-siete-0-0-6-5-1.webp" },
+    { name: "Alfajor blanco 24SIETE", description: "Alfajor blanco 24SIETE de 70 g, relleno con súper dulce de leche y baño de repostería blanco.", image: "2-4-siete-0-0-5-2-1.webp" },
   ].map((p) => ({
     "@type": "Product",
     name: p.name,
     description: p.description,
-    image: PRODUCT_IMAGE,
+    image: `${SITE_URL}/assets/home/${p.image}`,
     brand: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "24SIETE" },
     weight: { "@type": "QuantitativeValue", value: 70, unitCode: "GRM" },
   })),
@@ -41,7 +39,7 @@ export default async function HomePage() {
       {/* H1 real con la marca, invisible: los títulos de la landing son imágenes.
           Va fuera del stage escalado y se renderiza siempre (también en el HTML
           del servidor, antes de saber si la pantalla es desktop o mobile) */}
-      <h1 className="visually-hidden">24SIETE</h1>
+      <h1 className="visually-hidden">24SIETE: alfajor negro y blanco de 70 g</h1>
 
       <script
         type="application/ld+json"

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useMusic } from "./music-provider"
 import { INSTAGRAM_URL } from "./social-links"
+import { track } from "@/lib/track"
 import { TIPOS_COMERCIO } from "@/lib/contact-validation"
 import { ALFAJOR_TEXT, GALLERY_VIDEOS, HOME_FAQS, MAIL_COMERCIAL, MAIL_INFO, type Alfajor } from "./home-data"
 import { CtaButton, DayTimeline, EmojiHoverArea, FlipCard, HoverVideo, SoonToast, TipoSelect, useDistribuirForm, useSaludo, VideoPopup, type TimelineStop } from "./home-fx"
@@ -180,14 +181,14 @@ export default function HomeDesktop() {
       <Link href="/" aria-label="24SIETE — ir al inicio" className="absolute left-[83px] size-[125px] top-[39px] z-[6]">
         <img alt="24SIETE" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgLogoStroke1} />
       </Link>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] h-[360.62px] justify-center leading-[0] left-[111px] not-italic text-[0px] text-white top-[415.31px] tracking-[-0.8445px] uppercase w-[494px] whitespace-pre-wrap">
-        <p className="mb-0 text-[105.387px] text-black">
+      <h2 className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] h-[360.62px] justify-center leading-[0] left-[111px] not-italic text-[0px] text-white top-[415.31px] tracking-[-0.8445px] uppercase w-[494px] whitespace-pre-wrap">
+        <span className="block mb-0 text-[105.387px] text-black">
           <span className="leading-[65.874px]">cuando</span>
           <span className="leading-[91.211px]">{` `}</span>
-        </p>
-        <p className="leading-[86px] mb-0 text-[105.387px] text-black">{`te pinte `}</p>
-        <p className="leading-[117px] text-[148.64px]">estoy</p>
-      </div>
+        </span>
+        <span className="block leading-[86px] mb-0 text-[105.387px] text-black">{`te pinte `}</span>
+        <span className="block leading-[117px] text-[148.64px]">estoy</span>
+      </h2>
       <div className="absolute flex h-[52.217px] items-center justify-center left-[1040px] right-[10384.47px] top-[199px]" style={{ containerType: "size" }}>
         <div className="flex-none h-[hypot(-2.07147cqw,54.6083cqh)] rotate-[7.55deg] w-[hypot(97.9285cqw,45.3917cqh)]">
           <div className="drop-shadow-[-0.859px_0.859px_0px_#00000059] relative size-full" />
@@ -243,8 +244,8 @@ export default function HomeDesktop() {
         size={44}
         className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[1471px] not-italic text-[105.39px] top-[264px] whitespace-nowrap transition-colors duration-700 ${night ? "text-white" : "text-[color:#0b0d0a]"}`}
       >
-        <p className="leading-[100px] mb-0 whitespace-pre">{`¿De día o `}</p>
-        <p className="leading-[100px] whitespace-pre">de noche?</p>
+        <span className="block leading-[100px] mb-0 whitespace-pre">{`¿De día o `}</span>
+        <span className="block leading-[100px] whitespace-pre">de noche?</span>
       </EmojiHoverArea>
       <div className="absolute bg-black h-[1028px] left-[5903px] top-0 w-[2194px]" />
       <div className="absolute contents left-[5903px] top-0">
@@ -288,8 +289,8 @@ export default function HomeDesktop() {
               size={44}
               className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[0px] text-white w-fit"
             >
-              <p className="leading-[104px] mb-0 text-[105.39px] text-black">SOMOS</p>
-              <p className="leading-[92px] text-[105.39px] text-[color:#42c80c]">24SIETE</p>
+              <span className="block leading-[104px] mb-0 text-[105.39px] text-black">SOMOS</span>
+              <span className="block leading-[92px] text-[105.39px] text-[color:#42c80c]">24SIETE</span>
             </EmojiHoverArea>
           </div>
           <div className="content-stretch flex flex-col items-start max-w-[520px] pb-[0.585px] pt-[7.995px] relative shrink-0 w-[520px]">
@@ -339,7 +340,7 @@ export default function HomeDesktop() {
               <div className="absolute content-stretch flex h-[180px] items-end left-[49.24px] top-[22px]">
                 <div className="h-[149.981px] max-h-[150.00003051757812px] max-w-[204.530029296875px] relative shrink-0 w-[204.525px]">
                   <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaEnElGym} />
+                    <img alt="Mascota de 24SIETE en el gym" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaEnElGym} />
                   </div>
                 </div>
               </div>
@@ -358,7 +359,7 @@ export default function HomeDesktop() {
               <div className="absolute content-stretch flex h-[180px] items-end left-[83.25px] top-[22px]">
                 <div className="h-[180px] max-h-[180.00003051757812px] relative shrink-0 w-[136.503px]">
                   <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConElBajon} />
+                    <img alt="Mascota de 24SIETE con el bajón" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConElBajon} />
                   </div>
                 </div>
               </div>
@@ -377,7 +378,7 @@ export default function HomeDesktop() {
               <div className="absolute content-stretch flex h-[179.992px] items-center left-[22px] right-[22px] top-[22px]">
                 <div className="aspect-[258.9987487792969/97.98371124267578] flex-[1_0_0] min-w-px relative">
                   <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConFiaca} />
+                    <img alt="Mascota de 24SIETE con fiaca" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaConFiaca} />
                   </div>
                 </div>
               </div>
@@ -396,7 +397,7 @@ export default function HomeDesktop() {
               <div className="absolute content-stretch flex h-[180.002px] items-end left-[75.29px] top-[22px]">
                 <div className="h-[169.988px] max-h-[169.99993896484375px] relative shrink-0 w-[152.422px]">
                   <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaTentada} />
+                    <img alt="Mascota de 24SIETE tentada" className="absolute left-0 max-w-none size-full top-0" src={imgMascotaTentada} />
                   </div>
                 </div>
               </div>
@@ -417,20 +418,20 @@ export default function HomeDesktop() {
         size={44}
         className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[6023px] not-italic text-[0px] text-white top-[371px] w-fit"
       >
-        <p>
+        <span className="block">
           <span className="leading-[98px] text-[#42c80c] text-[135px]">24SIETE</span>
           <span className="leading-[98px] text-[105.39px]">
             <br aria-hidden />
             en la calle
           </span>
-        </p>
+        </span>
       </EmojiHoverArea>
       <div className="absolute gap-x-[24.38709831237793px] gap-y-[24.38709831237793px] grid grid-cols-[repeat(4,minmax(0,1fr))] grid-rows-[repeat(3,minmax(0,1fr))] h-[702px] left-[6851px] right-[3606.32px] top-[114px]">
         <div className="col-1 flex items-center justify-center justify-self-stretch relative row-[1/span_2] self-stretch shrink-0">
           <div className="-rotate-1 flex-none size-full">
             <div className="transition-[scale] duration-300 ease-out hover:scale-[1.03] bg-[black] border-[1.742px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.742px] relative rounded-[19.161px] shadow-[-6.968px_6.968px_0px_0px_#42c80c,-6.968px_6.968px_0px_2.177px_black] size-full">
               <div className="flex-[1_0_0] min-h-px relative w-full">
-                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgLaMascota24SieteBailandoEnLaFiestaDeLanzamiento} />
+                <img alt="La mascota de 24SIETE bailando en la fiesta de lanzamiento" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgLaMascota24SieteBailandoEnLaFiestaDeLanzamiento} />
               </div>
               {GALLERY_VIDEOS.eventoLanzamiento && <HoverVideo src={GALLERY_VIDEOS.eventoLanzamiento} onOpen={setVideo} />}
               <div className="absolute bg-[white] border-[0.871px] border-[black] border-solid bottom-[12.19px] content-stretch drop-shadow-[-2.613px_2.613px_0px_black] flex flex-col items-start left-[12.19px] pb-[9.583px] pt-[8.71px] px-[13.935px] rounded-[870.097px]">
@@ -446,7 +447,7 @@ export default function HomeDesktop() {
             <div className="transition-[scale] duration-300 ease-out hover:scale-[1.03] bg-[black] border-[1.742px] border-[black] border-solid content-stretch flex flex-col h-full items-start justify-center overflow-clip p-[1.742px] relative rounded-[19.161px] shadow-[-6.968px_6.968px_0px_0px_#42c80c,-6.968px_6.968px_0px_2.177px_black] w-[562.645px]">
               <div className="flex-[1_0_0] min-h-px relative w-full">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[173.91%] left-0 max-w-none top-[-36.95%] w-full" src={imgDisplaysDeAlfajores24SieteNegrosYBlancosConLaCiudadDeFondo} />
+                  <img alt="Displays de alfajores 24SIETE negros y blancos con la ciudad de fondo" className="absolute h-[173.91%] left-0 max-w-none top-[-36.95%] w-full" src={imgDisplaysDeAlfajores24SieteNegrosYBlancosConLaCiudadDeFondo} />
                 </div>
               </div>
               {GALLERY_VIDEOS.postales && <HoverVideo src={GALLERY_VIDEOS.postales} onOpen={setVideo} />}
@@ -463,7 +464,7 @@ export default function HomeDesktop() {
             <div className="transition-[scale] duration-300 ease-out hover:scale-[1.03] bg-[black] border-[1.742px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.742px] relative rounded-[19.161px] shadow-[-6.968px_6.968px_0px_0px_#42c80c,-6.968px_6.968px_0px_2.177px_black] size-full">
               <div className="flex-[1_0_0] min-h-px relative w-full">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[169.62%] left-[-0.16%] max-w-none top-[-27.2%] w-full" src={imgInvitadoJugandoAlMemotest24SieteEnUnaPantalla} />
+                  <img alt="Invitado jugando al memotest de 24SIETE" className="absolute h-[169.62%] left-[-0.16%] max-w-none top-[-27.2%] w-full" src={imgInvitadoJugandoAlMemotest24SieteEnUnaPantalla} />
                 </div>
               </div>
               {GALLERY_VIDEOS.comunidad && <HoverVideo src={GALLERY_VIDEOS.comunidad} onOpen={setVideo} />}
@@ -479,7 +480,7 @@ export default function HomeDesktop() {
           <div className="flex-none rotate-[1.5deg] size-full">
             <div className="transition-[scale] duration-300 ease-out hover:scale-[1.03] bg-[black] border-[1.742px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.742px] relative rounded-[19.161px] shadow-[-6.968px_6.968px_0px_0px_#42c80c,-6.968px_6.968px_0px_2.177px_black] size-full">
               <div className="flex-[1_0_0] min-h-px relative w-full">
-                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgInvitadaJugandoALaMaquinaDePremios24Siete} />
+                <img alt="Invitada jugando a la máquina de premios de 24SIETE" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgInvitadaJugandoALaMaquinaDePremios24Siete} />
               </div>
               {GALLERY_VIDEOS.mascota && <HoverVideo src={GALLERY_VIDEOS.mascota} onOpen={setVideo} />}
               <div className="absolute bg-[white] border-[0.871px] border-[black] border-solid bottom-[12.19px] content-stretch drop-shadow-[-2.613px_2.613px_0px_black] flex flex-col items-start left-[12.2px] px-[11.323px] py-[6.968px] rounded-[870.097px]">
@@ -495,7 +496,7 @@ export default function HomeDesktop() {
             <div className="transition-[scale] duration-300 ease-out hover:scale-[1.03] bg-[black] border-[1.742px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.742px] relative rounded-[19.161px] shadow-[-6.968px_6.968px_0px_0px_#42c80c,-6.968px_6.968px_0px_2.177px_black] size-full">
               <div className="flex-[1_0_0] min-h-px relative w-full">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[174.14%] left-0 max-w-none top-[-22.24%] w-full" src={imgInvitadoProbandoUnAlfajor24SieteDuranteUnaEntrevista} />
+                  <img alt="Invitado probando un alfajor 24SIETE durante una entrevista" className="absolute h-[174.14%] left-0 max-w-none top-[-22.24%] w-full" src={imgInvitadoProbandoUnAlfajor24SieteDuranteUnaEntrevista} />
                 </div>
               </div>
               {GALLERY_VIDEOS.primerMordisco && <HoverVideo src={GALLERY_VIDEOS.primerMordisco} onOpen={setVideo} />}
@@ -511,7 +512,7 @@ export default function HomeDesktop() {
           <div className="-rotate-1 flex-none size-full">
             <div className="transition-[scale] duration-300 ease-out hover:scale-[1.03] bg-[black] border-[1.742px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.742px] relative rounded-[19.161px] shadow-[-6.968px_6.968px_0px_0px_#42c80c,-6.968px_6.968px_0px_2.177px_black] size-full">
               <div className="flex-[1_0_0] min-h-px relative w-full">
-                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgLaMascota24SieteBailandoEnLaFiestaDeLanzamiento1} />
+                <img alt="La mascota de 24SIETE en el Gran Día Mc" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgLaMascota24SieteBailandoEnLaFiestaDeLanzamiento1} />
               </div>
               {GALLERY_VIDEOS.granDiaMc && <HoverVideo src={GALLERY_VIDEOS.granDiaMc} onOpen={setVideo} />}
               <div className="absolute bg-[white] border-[0.871px] border-[black] border-solid bottom-[12.19px] content-stretch drop-shadow-[-2.613px_2.613px_0px_black] flex flex-col items-start left-[12.19px] pb-[9.583px] pt-[8.71px] px-[13.935px] rounded-[870.097px]">
@@ -532,7 +533,7 @@ export default function HomeDesktop() {
                 <div className="absolute flex h-[304.649px] items-center justify-center left-[-5.32px] top-[-11.34px] w-[274.195px]">
                   <div className="flex-none rotate-1">
                     <div className="h-[300px] relative w-[269px]">
-                      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgScreenshot20261130At21930Pm1} />
+                      <img alt="Nota de prensa sobre 24SIETE" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgScreenshot20261130At21930Pm1} />
                     </div>
                   </div>
                 </div>
@@ -551,7 +552,7 @@ export default function HomeDesktop() {
             <div className="transition-[scale] duration-300 ease-out hover:scale-[1.03] bg-[black] border-[1.742px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.742px] relative rounded-[19.161px] shadow-[-6.968px_6.968px_0px_0px_#42c80c,-6.968px_6.968px_0px_2.177px_black] size-full">
               <div className="flex-[1_0_0] min-h-px relative w-full">
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute h-[220.42%] left-[0.91%] max-w-none top-[-16.98%] w-full" src={imgFabrica} />
+                  <img alt="Fábrica de alfajores 24SIETE" className="absolute h-[220.42%] left-[0.91%] max-w-none top-[-16.98%] w-full" src={imgFabrica} />
                 </div>
               </div>
               {GALLERY_VIDEOS.fabrica && <HoverVideo src={GALLERY_VIDEOS.fabrica} onOpen={setVideo} />}
@@ -569,7 +570,7 @@ export default function HomeDesktop() {
         size={44}
         className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[8212px] not-italic text-[92.39px] text-black top-[371px] w-fit"
       >
-        <p className="leading-[81px]">preguntas<br aria-hidden /> frecuentes</p>
+        <span className="block leading-[81px]">preguntas<br aria-hidden /> frecuentes</span>
       </EmojiHoverArea>
       <div className="absolute content-stretch flex flex-col gap-[16px] items-start left-[8802px] right-[1825px] top-[232px]">
         {HOME_FAQS.map((faq, i) => {
@@ -617,10 +618,10 @@ export default function HomeDesktop() {
             </div>
           </div>
           <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[24.56px]">
-            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[114.065px] text-[color:black] w-full">
-              <p className="leading-[103.902px] mb-0 text-white">DISTRIBUÍ</p>
-              <p className="leading-[103.902px]">24SIETE</p>
-            </div>
+            <h2 className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[114.065px] text-[color:black] w-full">
+              <span className="block leading-[103.902px] mb-0 text-white">DISTRIBUÍ</span>
+              <span className="block leading-[103.902px]">24SIETE</span>
+            </h2>
           </div>
           <div className="absolute content-stretch flex flex-col items-start left-0 max-w-[519.510986328125px] pb-[0.812px] top-[235.56px] w-[519.511px]">
             <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[20.564px] text-[color:black] whitespace-nowrap">
@@ -814,7 +815,7 @@ export default function HomeDesktop() {
             <div className="absolute left-[670.83px] size-[70.332px] top-[-1.17px]">
               <div className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-1/2 size-[70.332px] top-1/2">
                 <div className="flex-none rotate-2">
-                  <a className="bg-white border-[#231f20] border-[length:2px] border-solid content-stretch cursor-pointer flex items-center justify-center relative rounded-[20px] size-[68px]" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Seguinos en Instagram">
+                  <a className="bg-white border-[#231f20] border-[length:2px] border-solid content-stretch cursor-pointer flex items-center justify-center relative rounded-[20px] size-[68px]" href={INSTAGRAM_URL} onClick={() => track("social_click", { network: "instagram" })} target="_blank" rel="noopener noreferrer" aria-label="Seguinos en Instagram">
                     <div className="-translate-x-1/2 -translate-y-1/2 absolute bg-[#ffffff00] h-[68.002px] left-1/2 rounded-[20px] shadow-[-4px_4px_0px_0px_#38d430,-4px_4px_0px_2.5px_#231f20] top-1/2 w-[68.001px]" />
                     <div className="max-w-[68.00001525878906px] relative shrink-0 size-[36.002px]">
                       <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgComponent2} />

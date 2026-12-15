@@ -222,7 +222,7 @@ export default function ActivateMobile() {
 
         {submitted ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-            <h1
+            <h2
               style={{
                 ...mountEnter("fade"),
                 fontFamily: "var(--font-cubano), 'Impact', 'Arial Black', sans-serif",
@@ -236,7 +236,7 @@ export default function ActivateMobile() {
               }}
             >
               MENSAJE ENVIADO
-            </h1>
+            </h2>
 
             <div
               style={{
