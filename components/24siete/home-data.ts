@@ -2,6 +2,8 @@
 
 export const MAIL_INFO = "info@24sietealfajor.com.ar"
 export const MAIL_COMERCIAL = "comercial@24sietealfajor.com.ar"
+export const WHATSAPP_BOT = "5491139391476"
+export const CODIGO_TIPO: Record<string, string> = { Kiosco: "#KIOSCO24", Distribuidora: "#DIST24", Mayorista: "#DIST24", Revendedor: "#REV24", Colaborador: "#COLAB24" }
 
 // Preguntas de la home. El diseño solo trae la respuesta de la primera: las que
 // no tienen respuesta se muestran cerradas y no se pueden abrir.
@@ -35,6 +37,6 @@ export const GALLERY_VIDEOS = {
   comunidad: undefined,
   mascota: undefined,
   primerMordisco: undefined,
-  prensa: undefined,
+  prensa: "/assets/videos/prensa-listorti.mp4",
   fabrica: undefined,
 } as Record<string, string | undefined>

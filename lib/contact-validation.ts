@@ -8,6 +8,7 @@
 
 export const TIPOS = ["Kiosco", "Distribuidor", "Mayorista"]
 export const ZONAS = ["CABA", "GBA", "INTERIOR"]
+export const TIPOS_COMERCIO = ["Kiosco", "Distribuidora", "Mayorista", "Revendedor", "Colaborador"]
 
 // límites de cada campo (ajustables acá)
 export const LIMITS = {

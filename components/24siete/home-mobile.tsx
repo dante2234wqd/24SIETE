@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useMusic } from "./music-provider"
 import { INSTAGRAM_URL } from "./social-links"
-import { ALFAJOR_TEXT, HOME_FAQS, MAIL_COMERCIAL, MAIL_INFO, type Alfajor } from "./home-data"
-import { FlipCard, useDistribuirForm } from "./home-fx"
+import { TIPOS_COMERCIO } from "@/lib/contact-validation"
+import { ALFAJOR_TEXT, GALLERY_VIDEOS, HOME_FAQS, MAIL_COMERCIAL, MAIL_INFO, type Alfajor } from "./home-data"
+import { avisarTienda, FlipCard, HoverEmojis, MobileDayBar, MOBILE_BAR_H, PlayButton, SoonToast, TipoSelect, useDistribuirForm, useSaludo, VideoPopup, type MobileStop } from "./home-fx"
 
 const imgImage12 = "/assets/home/image-1-2.webp";
 const img24Siete = "/assets/home/2-4-siete.webp";
@@ -16,22 +17,13 @@ const imgMascotaEnElGym = "/assets/home/mascota-en-el-gym.webp";
 const imgMascotaConElBajon = "/assets/home/mascota-con-el-bajon.webp";
 const imgMascotaConFiaca = "/assets/home/mascota-con-fiaca.webp";
 const imgMascotaTentada = "/assets/home/mascota-tentada.webp";
-const imgInvitadoProbandoUnAlfajor24SieteDuranteUnaEntrevista = "/assets/home/invitado-probando-un-alfajor-2-4-siete-durante-una-entrevista.webp";
-const imgInvitadoPosandoEnElPhotocallDe24Siete = "/assets/home/invitado-posando-en-el-photocall-de-2-4-siete.webp";
-const imgInvitadaPosandoEnElPhotocallDe24Siete = "/assets/home/invitada-posando-en-el-photocall-de-2-4-siete.webp";
-const imgInvitadaJugandoALaMaquinaDePremios24Siete = "/assets/home/invitada-jugando-a-la-maquina-de-premios-2-4-siete-2.webp";
-const imgLaMascota24SieteBailandoEnLaFiestaDeLanzamiento = "/assets/home/la-mascota-2-4-siete-bailando-en-la-fiesta-de-lanzamiento.webp";
-const imgInvitadoJugandoAlMemotest24SieteEnUnaPantalla = "/assets/home/invitado-jugando-al-memotest-2-4-siete-en-una-pantalla-2.webp";
-const imgDisplaysDeAlfajores24SieteNegrosYBlancosConLaCiudadDeFondo = "/assets/home/displays-de-alfajores-2-4-siete-negros-y-blancos-con-la-ciudad-de-fondo.webp";
 const imgPersonajeAyuda2 = "/assets/home/personaje-ayuda-1.webp";
 const imgLogo24Siete = "/assets/home/logo-2-4-siete.webp";
-const imgVector = "/assets/home/vector-3.svg";
-const imgVector1 = "/assets/home/vector-1-2.svg";
-const imgMaskGroup = "/assets/home/mask-group-2.svg";
+const imgFondoPuntosVerdes = "/assets/home/fondo-puntos-verdes-1.webp";
+const imgVector1 = "/assets/home/vector-1.svg";
+const imgFondoPuntos = "/assets/home/fondo-puntos-1.webp";
 const imgVector2 = "/assets/home/vector-2-2.svg";
-const imgMaskGroup1 = "/assets/home/mask-group-1.svg";
-const imgVector3 = "/assets/home/vector-3-4.svg";
-const imgVector4 = "/assets/home/vector-4.svg";
+const imgFondoFooter = "/assets/home/img-3-7-3-9-1.webp";
 const imgComponent1 = "/assets/home/component-1-2.svg";
 const imgComponent2 = "/assets/home/component-2-2.svg";
 const imgComponent3 = "/assets/home/component-3-2.svg";
@@ -54,13 +46,37 @@ const imgDotsPattern = "/assets/home/manual-de-uso-mascota-2-4-siete-1-2.svg";
 const STAGE_WIDTH = 402
 const STAGE_HEIGHT = 4152
 
+const CALLE: { label: string; img: string; video?: string; area?: string }[] = [
+  { label: "✦ Evento Lanzamiento", img: "/assets/home/la-mascota-2-4-siete-bailando-en-la-fiesta-de-lanzamiento.webp", video: GALLERY_VIDEOS.eventoLanzamiento, area: "row-span-2" },
+  { label: "✦ Gran Día Mc", img: "/assets/home/la-mascota-2-4-siete-bailando-en-la-fiesta-de-lanzamiento-1.webp", video: GALLERY_VIDEOS.granDiaMc, area: "row-span-2" },
+  { label: "Postales del lanzamiento", img: "/assets/home/displays-de-alfajores-2-4-siete-negros-y-blancos-con-la-ciudad-de-fondo.webp", video: GALLERY_VIDEOS.postales, area: "col-span-2" },
+  { label: "comunidad 24siete", img: "/assets/home/invitado-jugando-al-memotest-2-4-siete-en-una-pantalla.webp", video: GALLERY_VIDEOS.comunidad },
+  { label: "prensa", img: "/assets/home/screenshot-2-0-2-6-1-1-3-0-at-2-1-9-3-0-pm-1.webp", video: GALLERY_VIDEOS.prensa },
+  { label: "fábrica", img: "/assets/home/fabrica.webp", video: GALLERY_VIDEOS.fabrica },
+  { label: "Mascota", img: "/assets/home/invitada-jugando-a-la-maquina-de-premios-2-4-siete.webp", video: GALLERY_VIDEOS.mascota },
+  { label: "PRIMER MORDISCO", img: "/assets/home/invitado-probando-un-alfajor-2-4-siete-durante-una-entrevista.webp", video: GALLERY_VIDEOS.primerMordisco, area: "col-span-2" },
+]
+
+const STOPS: MobileStop[] = [
+  { id: "inicio", label: "Inicio", hour: 7, y: 0, img: "/assets/home/personaje-inicio-1.webp" },
+  { id: "tienda", label: "Tienda", hour: 11, y: 413, img: "/assets/home/personaje-tienda-1.webp" },
+  { id: "somos", label: "Somos", hour: 15, y: 960, img: "/assets/home/personaje-somos-1.webp" },
+  { id: "distribui", label: "Distribuí", hour: 19, y: 1630, img: "/assets/home/personaje-distribui-1.webp" },
+  { id: "lanzamiento", label: "Lanzamiento", hour: 23, y: 2243, img: "/assets/home/personaje-lanzamiento-1.webp" },
+  { id: "ayuda", label: "Ayuda", hour: 27, y: 3155, img: imgPersonajeAyuda2 },
+  { id: "denuevo", label: "Seguinos", hour: 30, y: 3586, img: imgPersonajeSeguimos },
+]
+
 export default function HomeMobile() {
   const [scale, setScale] = useState(1)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const { isPlaying, toggle } = useMusic()
+  const saludo = useSaludo()
   const [alfajor, setAlfajor] = useState<Alfajor>("blanco")
   const night = alfajor === "negro"
   const form = useDistribuirForm()
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [video, setVideo] = useState<string | null>(null)
 
   useEffect(() => {
     const update = () => setScale(document.documentElement.clientWidth / STAGE_WIDTH)
@@ -70,7 +86,11 @@ export default function HomeMobile() {
   }, [])
 
   return (
-    <div style={{ position: "relative", width: "100%", height: STAGE_HEIGHT * scale, overflow: "hidden" }}>
+    <>
+    <MobileDayBar stops={STOPS} stageRef={stageRef} scale={scale} stageHeight={STAGE_HEIGHT} />
+    <VideoPopup src={video} onClose={() => setVideo(null)} />
+    <SoonToast />
+    <div ref={stageRef} style={{ position: "relative", width: "100%", height: STAGE_HEIGHT * scale, overflow: "hidden", marginTop: MOBILE_BAR_H }}>
     <div
       className="bg-white absolute left-0 top-0 overflow-hidden"
       style={{ width: STAGE_WIDTH, height: STAGE_HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}
@@ -87,27 +107,29 @@ export default function HomeMobile() {
         onClick={toggle}
         aria-label={isPlaying ? "Pausar la música" : "Activar la música"}
         aria-pressed={isPlaying}
-        className="absolute contents left-[68.82px] top-[42.88px] cursor-pointer"
+        className={`group/music absolute left-[68.82px] top-[42.88px] h-[24.947px] ${isPlaying ? "w-[143px]" : "w-[117.18px]"} cursor-pointer transition-transform duration-200 ease-out hover:translate-x-[1.4px] hover:-translate-y-[1.4px] active:-translate-x-[1.4px] active:translate-y-[1.4px]`}
       >
-        <span className="absolute bg-[black] h-[24.947px] left-[68.82px] right-[216px] rounded-[5.292px] shadow-[-3.024px_3.024px_0px_0px_white,-3.024px_3.024px_0px_1.89px_black] top-[42.88px]" />
-        <span className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[95.28px] not-italic text-[8.588px] text-[color:#ededea] top-[calc(50%-2020.29px)] tracking-[0.6073px] uppercase whitespace-nowrap">
-          <span className="leading-[8.588px]">activa LA MÚSICA</span>
+        <span className="absolute inset-0 rounded-[5.292px] bg-[black] shadow-[-3.024px_3.024px_0px_0px_white,-3.024px_3.024px_0px_1.89px_black] transition-[box-shadow] duration-200 group-hover/music:shadow-[-4.86px_4.86px_0px_0px_#38c305,-4.86px_4.86px_0px_1.89px_black] group-active/music:shadow-[0px_0px_0px_0px_white,0px_0px_0px_1.89px_black]" />
+        <span className={`-translate-y-1/2 absolute left-[26.46px] top-[12.85px] font-[family-name:var(--font-cubano)] text-[8.588px] leading-[8.588px] tracking-[0.6073px] uppercase whitespace-nowrap transition-colors duration-200 ${isPlaying ? "text-[#38c305]" : "text-[#ededea] group-hover/music:text-[#38c305]"}`}>
+          {isPlaying ? "pausar la música" : "activa LA MÚSICA"}
         </span>
+        <img alt="" src={imgAssetsEstrellas023} className="pointer-events-none absolute left-[18.14px] top-[8.31px] h-[9.49px] w-[8.39px] transition-transform duration-500 group-hover/music:rotate-180 group-hover/music:scale-125" />
+        <img alt="" src={imgAssetsEstrellas023} className={`pointer-events-none absolute ${isPlaying ? "left-[116.44px]" : "left-[106.58px]"} top-[8.31px] h-[9.49px] w-[8.39px] transition-transform duration-500 group-hover/music:-rotate-180 group-hover/music:scale-125`} />
       </button>
       <Link href="/" aria-label="24SIETE — ir al inicio" className="absolute left-[28px] size-[56.699px] top-[27px]">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <img alt="24SIETE" className="absolute left-0 max-w-none size-full top-0" src={img24Siete} />
         </div>
       </Link>
-      <div className="absolute flex inset-[110px_255.42px_4016.96px_34.9px] items-center justify-center" style={{ containerType: "size" }}>
+      <div className="absolute flex inset-[110px_221.42px_4016.96px_34.9px] items-center justify-center" style={{ containerType: "size" }}>
         <div className="flex-none h-[hypot(1.10698cqw,67.9687cqh)] rotate-[-4.15deg] w-[hypot(98.893cqw,-32.0313cqh)]">
           <div className="bg-[#0b0d0a] relative rounded-[4.754px] shadow-[-1.706px_1.706px_0px_0px_white,-1.706px_1.706px_0px_1.137px_#231f20] size-full" />
         </div>
       </div>
-      <div className="-translate-y-1/2 absolute flex h-[15.65px] items-center justify-center left-[40.53px] top-[calc(50%-1953.77px)] w-[100.319px]">
+      <div className="-translate-y-1/2 absolute flex h-[15.65px] items-center justify-center left-[40.53px] top-[calc(50%-1953.77px)] w-[134.319px]">
         <div className="flex-none rotate-[-4.4deg]">
           <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative text-[#38c305] text-[7.693px] tracking-[0.3356px] uppercase whitespace-nowrap">
-            <p className="leading-[7.693px]">¡bUENAS!¿PICÓ EL BAJÓN?</p>
+            <p className="leading-[7.693px]">{saludo}¿PICÓ EL BAJÓN?</p>
           </div>
         </div>
       </div>
@@ -119,7 +141,7 @@ export default function HomeMobile() {
         <p className="leading-[45.612px] mb-0 text-[49.067px] text-black">{`te pinte `}</p>
         <p className="leading-[59.374px] text-[69.205px]">estoy</p>
       </div>
-      <Link href="/donde-estamos" aria-label="Lo quiero ya" className="absolute bg-white border-[1.426px] border-black border-solid inset-[352.47px_168.37px_3771px_36.8px] rounded-[6.656px] shadow-[-1.902px_1.902px_0px_0px_#38c305,-1.902px_1.902px_0px_1.189px_#231f20]" />
+      <button type="button" onClick={avisarTienda} aria-label="Lo quiero ya" className="absolute cursor-pointer bg-white border-[1.426px] border-black border-solid inset-[352.47px_168.37px_3771px_36.8px] rounded-[6.656px] shadow-[-1.902px_1.902px_0px_0px_#38c305,-1.902px_1.902px_0px_1.189px_#231f20]" />
       <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute pointer-events-none flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[calc(50%-66.89px)] not-italic text-[13.669px] text-black text-center top-[calc(50%-1709.78px)] tracking-[0.6835px] uppercase w-[109.627px]">
         <p className="leading-[19.137px]">lo quiero ya</p>
       </div>
@@ -141,6 +163,7 @@ export default function HomeMobile() {
       <div className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[25px] not-italic text-[49.07px] top-[491px] whitespace-nowrap transition-colors duration-700 ${night ? "text-white" : "text-[color:#0b0d0a]"}`}>
         <p className="leading-[54px] mb-0 whitespace-pre">{`¿De día o `}</p>
         <p className="leading-[54px] whitespace-pre">de noche?</p>
+        <HoverEmojis src="/lottie/lottie.json" hovered size={20} />
       </div>
       <div className={`-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-grold-rounded)] h-[43.789px] justify-center leading-[0] left-[28px] not-italic text-[16.52px] top-[643.89px] w-[243.649px] transition-colors duration-700 ${night ? "text-white" : "text-black"}`} aria-live="polite">
         <p className="leading-[20.211px]">{ALFAJOR_TEXT[alfajor]}</p>
@@ -198,6 +221,7 @@ export default function HomeMobile() {
             <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-0 not-italic text-[0px] text-white top-[53.5px] whitespace-nowrap">
               <p className="leading-[53.024px] mb-0 text-[49.07px] text-black">SOMOS</p>
               <p className="leading-[53.024px] text-[49.07px] text-[color:#42c80c]">24SIETE</p>
+              <HoverEmojis src="/lottie/carafeliz.json" hovered size={20} />
             </div>
           </div>
           <div className="absolute h-[35.375px] left-[-4px] top-[141.84px] w-[265.121px]">
@@ -315,9 +339,6 @@ export default function HomeMobile() {
         </div>
       </div>
       <div className="absolute bg-[#42c80c] border-[1.22px] border-[black] border-solid h-[535px] left-[32px] overflow-clip right-[34px] rounded-[13.014px] shadow-[-4.067px_4.067px_0px_0px_white,-4.067px_4.067px_0px_1.017px_black] top-[1651px]">
-        <div className="absolute inset-[calc(-32.34%-2.01px)_calc(-75.31%-3.06px)_calc(-22.8%-1.78px)_calc(-72.02%-2.98px)]">
-          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector} />
-        </div>
         <div className="absolute flex inset-[calc(0%-1.22px)_-1.22px_-1.22px_calc(0%-1.22px)] items-center justify-center" style={{ containerType: "size" }}>
           <div className="flex-none h-[100cqw] rotate-90 w-[100cqh]">
             <div className="relative size-full">
@@ -325,6 +346,7 @@ export default function HomeMobile() {
             </div>
           </div>
         </div>
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgFondoPuntosVerdes} />
         <div className="-translate-y-1/2 absolute h-[184.776px] left-[22.37px] right-[59.86px] top-[calc(50%-147.53px)]">
           <div className="absolute bg-[black] border-[0.407px] border-[black] border-solid content-stretch drop-shadow-[-1.22px_1.22px_0px_black] flex items-start left-0 pb-[4.067px] pt-[3.66px] px-[6.914px] rounded-[406.276px] top-0">
             <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[5.694px] text-[color:#42c80c] whitespace-nowrap">
@@ -369,26 +391,34 @@ export default function HomeMobile() {
           </div>
         </div>
         <div className="absolute content-stretch flex flex-col gap-[3.508px] items-start left-[15.03px] right-[15.04px] top-[37.59px]">
-          <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[7.016px] text-[color:black] whitespace-nowrap">
+          <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[9.5px] text-[color:black] whitespace-nowrap">
             <p className="leading-[normal]">Nombre y apellido</p>
           </div>
           <input name="nombre" aria-label="Nombre y apellido" type="text" autoComplete="name" required className="bg-[white] border-[1.002px] border-[black] border-solid h-[27.062px] relative rounded-[6.014px] shrink-0 w-full px-[8px] text-[11px] font-[family-name:var(--font-grold-rounded)] text-black outline-none focus:border-[#42c80c]" />
         </div>
-        <div className="absolute content-stretch flex flex-col gap-[3.508px] items-start left-[15.03px] right-[15.04px] top-[85.2px]">
-          <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[7.016px] text-[color:black] whitespace-nowrap">
-            <p className="leading-[normal]">Comercio</p>
+        <div className="absolute flex gap-[6.014px] left-[15.03px] right-[15.04px] top-[85.2px]">
+          <div className="flex min-w-px flex-[1_0_0] flex-col gap-[3.508px] items-start">
+            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[9.5px] text-[color:black] whitespace-nowrap">
+              <p className="leading-[normal]">Comercio</p>
+            </div>
+            <input name="comercio" aria-label="Comercio" type="text" autoComplete="organization" required className="bg-[white] border-[1.002px] border-[black] border-solid h-[27.062px] relative rounded-[6.014px] shrink-0 w-full px-[8px] text-[11px] font-[family-name:var(--font-grold-rounded)] text-black outline-none focus:border-[#42c80c]" />
           </div>
-          <input name="comercio" aria-label="Comercio" type="text" autoComplete="organization" required className="bg-[white] border-[1.002px] border-[black] border-solid h-[27.062px] relative rounded-[6.014px] shrink-0 w-full px-[8px] text-[11px] font-[family-name:var(--font-grold-rounded)] text-black outline-none focus:border-[#42c80c]" />
+          <div className="flex min-w-px flex-[1_0_0] flex-col gap-[3.508px] items-start">
+            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[9.5px] text-[color:black] whitespace-nowrap">
+              <p className="leading-[normal]">Tipo de comercio</p>
+            </div>
+            <TipoSelect options={TIPOS_COMERCIO} cls="bg-[white] border-[1.002px] border-[black] border-solid h-[27.062px] relative rounded-[6.014px] shrink-0 w-full px-[8px] text-[11px] font-[family-name:var(--font-grold-rounded)] text-black outline-none focus:border-[#42c80c]" size="sm" />
+          </div>
         </div>
         <div className="absolute content-stretch flex flex-wrap gap-[6.013766765594482px_6.014px] h-[40.593px] items-start left-[15.03px] right-[15.04px] top-[132.8px]">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3.508px] items-start min-w-px relative self-stretch">
-            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[7.016px] text-[color:black] whitespace-nowrap">
+            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[9.5px] text-[color:black] whitespace-nowrap">
               <p className="leading-[normal]">Localidad</p>
             </div>
             <input name="localidad" aria-label="Localidad" type="text" autoComplete="address-level2" required className="bg-[white] border-[1.002px] border-[black] border-solid h-[27.062px] relative rounded-[6.014px] shrink-0 w-full px-[8px] text-[11px] font-[family-name:var(--font-grold-rounded)] text-black outline-none focus:border-[#42c80c]" />
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[3.508px] items-start min-w-px relative self-stretch">
-            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[7.016px] text-[color:black] whitespace-nowrap">
+            <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-grold-rounded)] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[9.5px] text-[color:black] whitespace-nowrap">
               <p className="leading-[normal]">WhatsApp</p>
             </div>
             <input name="whatsapp" aria-label="WhatsApp" type="tel" autoComplete="tel" required className="bg-[white] border-[1.002px] border-[black] border-solid h-[27.062px] relative rounded-[6.014px] shrink-0 w-full px-[8px] text-[11px] font-[family-name:var(--font-grold-rounded)] text-black outline-none focus:border-[#42c80c]" />
@@ -420,14 +450,7 @@ export default function HomeMobile() {
       />
       <div className="absolute flex h-[912px] items-center justify-center left-[-14px] top-[2243px] w-[427px]">
         <div className="flex-none rotate-90">
-          <div className="bg-black h-[427px] relative w-[912px]" />
-        </div>
-      </div>
-      <div className="absolute flex h-[1052px] items-center justify-center left-[-292.67px] top-[2173px] w-[1050.339px]">
-        <div className="flex-none rotate-90">
-          <div className="h-[1050.339px] relative w-[1052px]">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMaskGroup} />
-          </div>
+          <div className="bg-[#1c1c1c] h-[427px] relative w-[912px]" />
         </div>
       </div>
       <div className="absolute flex inset-[53.99%_-1.74%_24.77%_-1.49%] items-center justify-center" style={{ containerType: "size" }}>
@@ -437,128 +460,34 @@ export default function HomeMobile() {
           </div>
         </div>
       </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-grold-rounded)] justify-center leading-[0] left-[25px] not-italic text-[16.52px] text-white top-[2435.5px] w-[295px]">
-        <p className="leading-[23px]">Lanzamiento de noviembre 2026: photocall, juegos, la mascota en persona y 24SIETE para todos.</p>
+      <img alt="" className="absolute h-[912px] left-[-14px] max-w-none object-cover pointer-events-none top-[2243px] w-[427px]" src={imgFondoPuntos} />
+      <div className="absolute left-[25px] top-[2272px] w-fit font-[family-name:var(--font-cubano)] leading-[46px]">
+        <p className="text-[62.86px] text-[#42c80c]">24SIETE</p>
+        <p className="text-[49.07px] text-white">en la calle</p>
+        <HoverEmojis src="/lottie/ojos.json" hovered size={20} />
       </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[25px] not-italic text-[49.07px] text-white top-[2333px] w-[304px]">
-        <p className="leading-[51px] mb-0">La noche</p>
-        <p className="leading-[51px]">que salimos</p>
-      </div>
-      <div className="absolute flex h-[133.904px] items-center justify-center left-[32.44px] right-[36.24px] top-[2957px]" style={{ containerType: "size" }}>
-        <div className="flex-none h-[hypot(-0.670973cqw,95.6843cqh)] rotate-1 w-[hypot(99.329cqw,4.31573cqh)]">
-          <div className="bg-[black] border-[1.025px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.025px] relative rounded-[11.277px] shadow-[-4.101px_4.101px_0px_0px_#42c80c,-4.101px_4.101px_0px_1.281px_black] size-full">
-            <div className="flex-[1_0_0] min-h-px relative w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" className="absolute h-[174.14%] left-0 max-w-none top-[-22.24%] w-full" src={imgInvitadoProbandoUnAlfajor24SieteDuranteUnaEntrevista} />
-              </div>
-            </div>
-            <div className="absolute bg-[white] border-[0.513px] border-[black] border-solid bottom-[7.18px] content-stretch drop-shadow-[-1.538px_1.538px_0px_black] flex flex-col items-start left-[7.18px] px-[6.664px] py-[4.101px] rounded-[512.068px]">
-              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[6.664px] text-[color:black] whitespace-nowrap">
-                <p className="leading-[normal]">PRIMER MORDISCO</p>
-              </div>
-            </div>
+      <div className="absolute left-[25px] right-[25px] top-[2392px] grid h-[690px] grid-cols-2 grid-rows-6 gap-[10px]">
+        {CALLE.map((c) => (
+          <div key={c.label} className={`relative -rotate-1 overflow-clip rounded-[10px] border-[1px] border-solid border-black bg-black shadow-[-3px_3px_0px_0px_#42c80c,-3px_3px_0px_1px_black] ${c.area ?? ""}`}>
+            <img alt="" src={c.img} className="pointer-events-none absolute inset-0 size-full max-w-none object-cover" />
+            {c.video && <PlayButton onClick={() => setVideo(c.video ?? null)} />}
+            <p className="absolute bottom-[6px] left-[6px] rounded-full border-[0.5px] border-solid border-black bg-white px-[7px] py-[4px] font-[family-name:var(--font-cubano)] text-[7px] leading-none whitespace-nowrap text-black drop-shadow-[-1.5px_1.5px_0px_black]">{c.label}</p>
           </div>
-        </div>
+        ))}
       </div>
-      <div className="absolute flex h-[132.043px] items-center justify-center left-[204px] right-[35.99px] top-[2813px]" style={{ containerType: "size" }}>
-        <div className="-rotate-1 flex-none h-[hypot(1.39256cqw,97.8881cqh)] w-[hypot(98.6074cqw,-2.11188cqh)]">
-          <div className="bg-[black] border-[1.034px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.034px] relative rounded-[11.376px] shadow-[-4.137px_4.137px_0px_0px_#42c80c,-4.137px_4.137px_0px_1.293px_black] size-full">
-            <div className="flex-[1_0_0] min-h-px relative w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" className="absolute h-full left-[-10.52%] max-w-none top-0 w-[121.04%]" src={imgInvitadoPosandoEnElPhotocallDe24Siete} />
-              </div>
-            </div>
-            <div className="absolute bg-[white] border-[0.517px] border-[black] border-solid bottom-[7.24px] content-stretch drop-shadow-[-1.551px_1.551px_0px_black] flex flex-col items-start left-[7.24px] px-[6.722px] py-[4.137px] rounded-[516.58px]">
-              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[6.722px] text-[color:black] whitespace-nowrap">
-                <p className="leading-[normal]">CUANDO TE PINTE</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute flex h-[134.83px] items-center justify-center left-[33px] right-[204.16px] top-[2814px]" style={{ containerType: "size" }}>
-        <div className="flex-none h-[hypot(-2.07465cqw,96.8649cqh)] rotate-[1.5deg] w-[hypot(97.9254cqw,3.1351cqh)]">
-          <div className="bg-[black] border-[1.045px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.045px] relative rounded-[11.497px] shadow-[-4.181px_4.181px_0px_0px_#42c80c,-4.181px_4.181px_0px_1.306px_black] size-full">
-            <div className="flex-[1_0_0] min-h-px relative w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" className="absolute h-full left-[-10.52%] max-w-none top-0 w-[121.04%]" src={imgInvitadaPosandoEnElPhotocallDe24Siete} />
-              </div>
-            </div>
-            <div className="absolute bg-[white] border-[0.523px] border-[black] border-solid bottom-[7.32px] content-stretch drop-shadow-[-1.568px_1.568px_0px_black] flex flex-col items-start left-[7.31px] px-[6.794px] py-[4.181px] rounded-[522.066px]">
-              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[6.794px] text-[color:black] whitespace-nowrap">
-                <p className="leading-[normal]">PHOTOCALL</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute flex h-[85.805px] items-center justify-center left-[262.57px] right-[34.52px] top-[2720.2px]" style={{ containerType: "size" }}>
-        <div className="flex-none h-[hypot(-2.07465cqw,96.8649cqh)] rotate-[1.5deg] w-[hypot(97.9254cqw,3.1351cqh)]">
-          <div className="bg-[black] border-[0.665px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[0.665px] relative rounded-[7.317px] shadow-[-2.661px_2.661px_0px_0px_#42c80c,-2.661px_2.661px_0px_0.831px_black] size-full">
-            <div className="flex-[1_0_0] min-h-px relative w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" className="absolute h-full left-[-10.52%] max-w-none top-0 w-[121.04%]" src={imgInvitadaJugandoALaMaquinaDePremios24Siete} />
-              </div>
-            </div>
-            <div className="absolute bg-[white] border-[0.333px] border-[black] border-solid bottom-[4.66px] content-stretch drop-shadow-[-0.998px_0.998px_0px_black] flex flex-col items-start left-[4.66px] px-[4.323px] py-[2.661px] rounded-[332.24px]">
-              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[4.323px] text-[color:black] whitespace-nowrap">
-                <p className="leading-[normal]">MÁQUINA DE PREMIOS</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute flex h-[179.336px] items-center justify-center left-[28px] right-[156.11px] top-[2627px]" style={{ containerType: "size" }}>
-        <div className="-rotate-1 flex-none h-[hypot(1.4066cqw,97.9091cqh)] w-[hypot(98.5934cqw,-2.09095cqh)]">
-          <div className="bg-[black] border-[0.665px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[0.665px] relative rounded-[7.317px] shadow-[-2.661px_2.661px_0px_0px_#42c80c,-2.661px_2.661px_0px_0.831px_black] size-full">
-            <div className="flex-[1_0_0] min-h-px relative w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" className="absolute h-full left-[-11.24%] max-w-none top-0 w-[122.49%]" src={imgLaMascota24SieteBailandoEnLaFiestaDeLanzamiento} />
-              </div>
-            </div>
-            <div className="absolute bg-[white] border-[0.333px] border-[black] border-solid bottom-[4.65px] content-stretch drop-shadow-[-0.998px_0.998px_0px_black] flex flex-col items-start left-[4.65px] pb-[3.659px] pt-[3.326px] px-[5.322px] rounded-[332.267px]">
-              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[4.989px] text-[color:black] whitespace-nowrap">
-                <p className="leading-[normal]">✦ LA MASCOTA EN PERSONA</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute flex h-[86.339px] items-center justify-center left-[261px] right-[35.44px] top-[2623px]" style={{ containerType: "size" }}>
-        <div className="flex-none h-[hypot(2.07465cqw,96.8649cqh)] rotate-[-1.5deg] w-[hypot(97.9254cqw,-3.13511cqh)]">
-          <div className="bg-[black] border-[0.669px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[0.669px] relative rounded-[7.362px] shadow-[-2.677px_2.677px_0px_0px_#42c80c,-2.677px_2.677px_0px_0.837px_black] size-full">
-            <div className="flex-[1_0_0] min-h-px relative w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" className="absolute h-full left-[-10.52%] max-w-none top-0 w-[121.04%]" src={imgInvitadoJugandoAlMemotest24SieteEnUnaPantalla} />
-              </div>
-            </div>
-            <div className="absolute bg-[white] border-[0.335px] border-[black] border-solid bottom-[4.69px] content-stretch drop-shadow-[-1.004px_1.004px_0px_black] flex flex-col items-start left-[4.68px] px-[4.35px] py-[2.677px] rounded-[334.309px]">
-              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[4.35px] text-[color:black] whitespace-nowrap">
-                <p className="leading-[normal]">MEMOTEST</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute flex h-[132.459px] items-center justify-center left-[31.05px] right-[34.22px] top-[2478.66px]" style={{ containerType: "size" }}>
-        <div className="flex-none h-[hypot(0.290119cqw,98.0943cqh)] rotate-[-0.43deg] w-[hypot(99.7099cqw,-1.90575cqh)]">
-          <div className="bg-[black] border-[1.04px] border-[black] border-solid content-stretch flex flex-col items-start justify-center overflow-clip p-[1.04px] relative rounded-[11.435px] shadow-[-4.158px_4.158px_0px_0px_#42c80c,-4.158px_4.158px_0px_1.299px_black] size-full">
-            <div className="flex-[1_0_0] min-h-px relative w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img alt="" className="absolute h-[173.91%] left-0 max-w-none top-[-36.95%] w-full" src={imgDisplaysDeAlfajores24SieteNegrosYBlancosConLaCiudadDeFondo} />
-              </div>
-            </div>
-            <div className="absolute bg-[white] border-[0.52px] border-[black] border-solid bottom-[7.28px] content-stretch drop-shadow-[-1.559px_1.559px_0px_black] flex flex-col items-start left-[7.27px] px-[6.757px] py-[4.158px] rounded-[519.233px]">
-              <div className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[6.757px] text-[color:black] whitespace-nowrap">
-                <p className="leading-[normal]">LOS DISPLAYS</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[26px] not-italic text-[49.07px] text-black top-[3247px] w-[265px] whitespace-pre-wrap">
+      <button
+        type="button"
+        onClick={avisarTienda}
+        className="absolute left-[25px] top-[3100px] h-[28.5px] w-[196.8px] cursor-pointer rounded-[6.656px] border-[1.426px] border-solid border-black bg-white font-[family-name:var(--font-cubano)] text-[13.669px] leading-none tracking-[0.6835px] text-black uppercase shadow-[-1.902px_1.902px_0px_0px_#38c305,-1.902px_1.902px_0px_1.189px_#231f20] transition-transform active:-translate-x-[1.5px] active:translate-y-[1.5px]"
+      >
+        lo quiero ya
+        <img alt="" src={imgAssetsEstrellas023} className="pointer-events-none absolute left-[18px] top-[0.5px] h-[25.522px] w-[22.573px]" />
+        <img alt="" src={imgAssetsEstrellas023} className="pointer-events-none absolute right-[18px] top-[0.5px] h-[25.522px] w-[22.573px]" />
+      </button>
+      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] left-[26px] not-italic text-[49.07px] text-black top-[3247px] w-fit whitespace-pre-wrap">
         <p className="leading-[57px] mb-0">{`¿Dudas a `}</p>
         <p className="leading-[57px]">las 3 AM?</p>
+        <HoverEmojis src="/lottie/mirarconlente.json" hovered size={20} />
       </div>
       <div className="absolute content-stretch flex flex-col gap-[5.551px] items-start left-[28px] right-[34px] top-[3326px]">
         {HOME_FAQS.map((faq, i) => {
@@ -596,19 +525,7 @@ export default function HomeMobile() {
         <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgPersonajeAyuda2} />
       </div>
       <div className="absolute bg-[#38c305] h-[826px] left-0 top-[3586px] w-[402px]" />
-      <div className="absolute h-[1028px] left-[-215px] top-[3586px] w-[1736px]">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgMaskGroup1} />
-      </div>
-      <div className="absolute flex inset-[86.37%_0_-6.26%_0] items-center justify-center" style={{ containerType: "size" }}>
-        <div className="flex-none h-[100cqw] rotate-90 w-[100cqh]">
-          <div className="relative size-full">
-            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector3} />
-          </div>
-        </div>
-      </div>
-      <div className="absolute inset-[91.39%_-40.83%_-0.01%_-44.01%]">
-        <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector4} />
-      </div>
+      <img alt="" className="absolute h-[566px] left-0 max-w-none object-cover pointer-events-none top-[3586px] w-[402px]" src={imgFondoFooter} />
       <div className="absolute border-[1.211px] border-[#231f20] border-solid inset-[3648px_33px_59px_33px] overflow-clip rounded-[16.957px] shadow-[-6.056px_6.056px_0px_0px_white,-6.056px_6.056px_0px_1.514px_#231f20]" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 336 445' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(15.12 0 0 13.35 168 0)'><stop stop-color='rgba(255,206,24,0.08)' offset='0'/><stop stop-color='rgba(255,206,24,0)' offset='0.7'/></radialGradient></defs></svg>\"), linear-gradient(90deg, rgb(0, 0, 0) 0%, rgb(0, 0, 0) 100%)" }}>
         <div className="absolute content-stretch flex flex-col items-start justify-center left-[-251.93px] overflow-clip right-[-219.93px] rounded-[12.112px] top-[46.03px]">
           <div className="h-[356px] relative shrink-0 w-[837px]">
@@ -767,5 +684,6 @@ export default function HomeMobile() {
       </div>
     </div>
     </div>
+    </>
   )
 }

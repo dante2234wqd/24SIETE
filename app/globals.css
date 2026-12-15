@@ -733,3 +733,12 @@ select:-webkit-autofill:focus {
 @media (prefers-reduced-motion: reduce) {
   .home-char-active, .home-char-idle { animation: none; }
 }
+
+.home-cursor,
+.home-cursor * {
+  cursor: url("/assets/home/cursor-alfajor.png") 16 16, auto !important;
+}
+.home-cursor .home-cursor-play,
+.home-cursor .home-cursor-play * {
+  cursor: url("/assets/home/cursor-play.png") 16 16, pointer !important;
+}

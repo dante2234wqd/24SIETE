@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { LIMITS, normalizeNombre, normalizeTelefono } from "@/lib/contact-validation"
+import { LIMITS, normalizeNombre, normalizeTelefono, TIPOS_COMERCIO } from "@/lib/contact-validation"
 
 // Recibe el formulario "Quiero distribuir" de la home (nombre, comercio,
 // localidad y WhatsApp), lo valida y lo reenvía al mismo webhook de n8n que el
@@ -22,12 +22,14 @@ export async function POST(req: Request) {
   const nombre = normalizeNombre(str(body.nombre))
   const comercio = clean(str(body.comercio))
   const localidad = clean(str(body.localidad))
+  const tipo = str(body.tipo)
   const telefono = normalizeTelefono(str(body.whatsapp))
 
   const errores: Record<string, string> = {}
   if (nombre.length < LIMITS.nombreMin || nombre.length > LIMITS.nombreMax || !/^\p{L}[\p{L}\p{M}'’ -]*$/u.test(nombre))
     errores.nombre = "Revisá tu nombre y apellido."
   if (comercio.length < 2 || comercio.length > 80) errores.comercio = "Contanos el nombre de tu comercio."
+  if (!TIPOS_COMERCIO.includes(tipo)) errores.tipo = "Elegí el tipo de comercio."
   if (localidad.length < 2 || localidad.length > 80) errores.localidad = "Contanos tu localidad."
   if (telefono.length !== LIMITS.telefonoDigits)
     errores.whatsapp = "Revisá el WhatsApp: código de área + número, sin 0 ni 15."
@@ -48,7 +50,7 @@ export async function POST(req: Request) {
         nombre,
         email: "",
         telefono: `+54${telefono}`,
-        tipo: "Distribuidor",
+        tipo,
         zona: null,
         mensaje: `Quiero distribuir 24SIETE. Comercio: ${comercio}. Localidad: ${localidad}.`,
         comercio,
