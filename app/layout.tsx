@@ -48,7 +48,7 @@ const sora = Sora({
 // título va sin la plantilla "| 24SIETE": ya empieza con la marca.
 const HOME_TITLE = '24SIETE | Alfajor negro y blanco – Cuando te pinte, estoy'
 const HOME_DESCRIPTION =
-  'Doble capa, mucho dulce de leche y cacao sin miedo: 24SIETE es el alfajor negro y blanco de 70 g para cualquier hora. Cuando te pinte, estoy.'
+  'Mucho dulce de leche y chocolate: 24SIETE es el alfajor negro y blanco de 70 g para cualquier hora. Cuando te pinte, estoy.'
 
 // Datos estructurados (JSON-LD). Si alguna constante queda vacía, el <script>
 // no se renderiza: así nunca se publican datos incompletos.

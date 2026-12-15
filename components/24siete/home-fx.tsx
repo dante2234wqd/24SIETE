@@ -21,7 +21,9 @@ export const avisarTienda = () => window.dispatchEvent(new Event(SOON_EVENT))
 
 export function SoonToast() {
   const [visible, setVisible] = useState(false)
+  const [mounted, setMounted] = useState(false)
   useEffect(() => {
+    setMounted(true)
     let t = 0
     const show = () => {
       setVisible(true)
@@ -34,6 +36,7 @@ export function SoonToast() {
       clearTimeout(t)
     }
   }, [])
+  if (!mounted) return null
   return createPortal(
     <div
       role="status"
@@ -394,14 +397,15 @@ function dayState(stops: { hour: number }[], anchors: number[], s: number, view:
 export function DayTimeline({
   stops,
   containerRef,
-  scale,
+  scale: scaleProp,
   onGo,
 }: {
   stops: TimelineStop[]
   containerRef: RefObject<HTMLDivElement | null>
-  scale: number
+  scale: number | null
   onGo: (id: string) => (e: React.MouseEvent) => void
 }) {
+  const scale = scaleProp ?? 1
   const [minutes, setMinutes] = useState(stops[0].hour * 60)
   const [active, setActive] = useState(0)
   const [vw, setVw] = useState(0)
@@ -446,7 +450,7 @@ export function DayTimeline({
   return (
     <div
       className="pointer-events-none fixed bottom-0 left-0 z-40"
-      style={{ width: barW, height: BAR_LAYER_HEIGHT, transform: `scale(${scale})`, transformOrigin: "bottom left" }}
+      style={{ width: barW, height: BAR_LAYER_HEIGHT, transform: `scale(${scaleProp ?? "var(--hs-d, 1)"})`, transformOrigin: "bottom left" }}
     >
       {stops.map((st, i) => {
         const offset = st.charLeft + st.charSize / 2 - (178 + (i + 0.5) * designItemW)

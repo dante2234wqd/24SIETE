@@ -94,7 +94,8 @@ const STOPS: TimelineStop[] = [
 
 export default function HomeDesktop() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(1)
+  const [scale, setScale] = useState<number | null>(null)
+  const sc = scale ?? "var(--hs-d, 1)"
   const { isPlaying, toggle } = useMusic()
   const saludo = useSaludo()
   const [video, setVideo] = useState<string | null>(null)
@@ -126,7 +127,7 @@ export default function HomeDesktop() {
 
   const goTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault()
-    containerRef.current?.scrollTo({ left: SECTION_X[id] * scale, behavior: "smooth" })
+    containerRef.current?.scrollTo({ left: SECTION_X[id] * (scale ?? 1), behavior: "smooth" })
   }
 
   return (
@@ -136,10 +137,10 @@ export default function HomeDesktop() {
       className="overflow-x-auto overflow-y-hidden hide-scrollbar"
       style={{ width: "100vw", height: "100vh" }}
     >
-      <div style={{ position: "relative", width: STAGE_WIDTH * scale, height: STAGE_HEIGHT * scale }}>
+      <div style={{ position: "relative", width: `calc(${STAGE_WIDTH}px * ${sc})`, height: `calc(${STAGE_HEIGHT}px * ${sc})` }}>
     <div
       className="bg-white absolute left-0 top-0 overflow-hidden"
-      style={{ width: STAGE_WIDTH, height: STAGE_HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}
+      style={{ width: STAGE_WIDTH, height: STAGE_HEIGHT, transform: `scale(${sc})`, transformOrigin: "top left" }}
     >
       <div className="absolute bg-[#efefef] h-[1225px] left-[2919px] top-[-32px] w-[2993px]" />
       <div className={`absolute h-[1200px] left-[-307px] top-[-153px] w-[3226px] transition-colors duration-700 ${night ? "bg-[#0b0d0a]" : "bg-white"}`} />

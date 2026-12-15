@@ -1,8 +1,5 @@
-"use client";
-
-import HomeDesktop from "@/components/24siete/home-desktop";
-import HomeMobile from "@/components/24siete/home-mobile";
-import { useIsMobileLayout } from "@/hooks/use-is-mobile-layout";
+import HomeSwitch from "@/components/24siete/home-switch";
+import { headers } from "next/headers";
 import Link from "next/link";
 
 // Datos estructurados de los productos, solo en la home. Sin precio, stock,
@@ -33,12 +30,11 @@ const HIDDEN_NAV = [
   { href: "/activate", label: "ACTIVATE" },
 ];
 
-export default function HomePage() {
-  // Se monta solo la versión que corresponde a la pantalla (antes se montaban
-  // las dos y el CSS ocultaba una: se descargaban las imágenes de ambas y
-  // quedaban dos visores 3D). null = todavía no se sabe: no se renderiza nada
-  // y se ve el fondo #1f140f del body.
-  const isMobile = useIsMobileLayout();
+const SCALE_SCRIPT = `document.head.appendChild(Object.assign(document.createElement("style"),{textContent:":root{--hs-d:"+innerHeight/1028+";--hs-m:"+document.documentElement.clientWidth/402+"}"}))`;
+
+export default async function HomePage() {
+  const h = await headers();
+  const initialMobile = h.get("sec-ch-ua-mobile") === "?1" || /Mobi|Android|iPhone|iPod/i.test(h.get("user-agent") ?? "");
 
   return (
     <>
@@ -69,15 +65,8 @@ export default function HomePage() {
         </ul>
       </nav>
 
-      {isMobile === null ? null : isMobile ? (
-        <div className="md:hidden home-mobile-only">
-          <HomeMobile />
-        </div>
-      ) : (
-        <div className="hidden md:block home-desktop-only">
-          <HomeDesktop />
-        </div>
-      )}
+      <script dangerouslySetInnerHTML={{ __html: SCALE_SCRIPT }} />
+      <HomeSwitch initialMobile={initialMobile} />
     </>
   );
 }

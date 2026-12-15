@@ -483,9 +483,6 @@ export default function Landing247Horizontal() {
                     full: "MUCHO DULCE DE LECHE.",
                   },
                   {
-                    full: "CACAO SIN MIEDO.",
-                  },
-                  {
                     full: "BUENOS AIRES, ARGENTINA",
                   },
                 ].map((item, index) => (

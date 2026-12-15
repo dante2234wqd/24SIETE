@@ -12,7 +12,7 @@ const imgImage12 = "/assets/home/image-1-2.webp";
 const img24Siete = "/assets/home/2-4-siete.webp";
 const imgAssetsEstrellas023 = "/assets/home/assets-estrellas-0-2-1.webp";
 const imgImage = "/assets/home/image.webp";
-const imgFlowBlancoAlta4 = "/assets/home/flow-blanco-alta-4.webp";
+const imgAlfajorBlanco = "/assets/home/2-4-siete-0-0-5-2-1.webp";
 const imgMascotaEnElGym = "/assets/home/mascota-en-el-gym.webp";
 const imgMascotaConElBajon = "/assets/home/mascota-con-el-bajon.webp";
 const imgMascotaConFiaca = "/assets/home/mascota-con-fiaca.webp";
@@ -32,7 +32,7 @@ const imgComponent5 = "/assets/home/component-5-2.svg";
 const imgComponent6 = "/assets/home/component-6-2.svg";
 // trama de puntos del footer: en el Figma mobile son ~2800 vectores sueltos;
 // es el mismo dibujo que el desktop exporta como un solo SVG
-const imgNegroSinCaja = "/assets/home/negro-sin-caja-1.webp";
+const imgAlfajorNegro = "/assets/home/2-4-siete-0-0-6-5-1.webp";
 const imgPersonajeSeguimos = "/assets/home/personaje-seguimos-1.webp";
 const imgDotsPattern = "/assets/home/manual-de-uso-mascota-2-4-siete-1-2.svg";
 
@@ -68,7 +68,8 @@ const STOPS: MobileStop[] = [
 ]
 
 export default function HomeMobile() {
-  const [scale, setScale] = useState(1)
+  const [scale, setScale] = useState<number | null>(null)
+  const sc = scale ?? "var(--hs-m, 1)"
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const { isPlaying, toggle } = useMusic()
   const saludo = useSaludo()
@@ -87,13 +88,13 @@ export default function HomeMobile() {
 
   return (
     <>
-    <MobileDayBar stops={STOPS} stageRef={stageRef} scale={scale} stageHeight={STAGE_HEIGHT} />
+    <MobileDayBar stops={STOPS} stageRef={stageRef} scale={scale ?? 1} stageHeight={STAGE_HEIGHT} />
     <VideoPopup src={video} onClose={() => setVideo(null)} />
     <SoonToast />
-    <div ref={stageRef} style={{ position: "relative", width: "100%", height: STAGE_HEIGHT * scale, overflow: "hidden", marginTop: MOBILE_BAR_H }}>
+    <div ref={stageRef} style={{ position: "relative", width: "100%", height: `calc(${STAGE_HEIGHT}px * ${sc})`, overflow: "hidden", marginTop: MOBILE_BAR_H }}>
     <div
       className="bg-white absolute left-0 top-0 overflow-hidden"
-      style={{ width: STAGE_WIDTH, height: STAGE_HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}
+      style={{ width: STAGE_WIDTH, height: STAGE_HEIGHT, transform: `scale(${sc})`, transformOrigin: "top left" }}
     >
       <div className="absolute h-[314px] left-0 top-[-1px] w-[404px]">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -189,25 +190,9 @@ export default function HomeMobile() {
           </button>
         ))}
       </div>
-      <div className="absolute flex h-[293.309px] items-center justify-center left-[17px] top-[654.37px] w-[244.261px]">
-        <div className="flex-none rotate-[-5.88deg]">
-          <div className="h-[272.449px] relative w-[217.475px]">
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <img alt="" className={`absolute h-[100.01%] left-[-14.94%] max-w-none top-0 w-[126.87%] transition-opacity duration-700 ${night ? "opacity-0" : "opacity-100"}`} src={imgFlowBlancoAlta4} />
-              <img alt="" className={`absolute inset-0 size-full object-contain scale-[1.3] transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} src={imgNegroSinCaja} />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute flex h-[327.958px] items-center justify-center left-[103.39px] top-[652px] w-[293.609px]">
-        <div className="flex-none rotate-[18.78deg]">
-          <div className="h-[272.449px] relative w-[217.475px]">
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <img alt="" className={`absolute h-[100.01%] left-[-14.94%] max-w-none top-0 w-[126.87%] transition-opacity duration-700 ${night ? "opacity-0" : "opacity-100"}`} src={imgFlowBlancoAlta4} />
-              <img alt="" className={`absolute inset-0 size-full object-contain scale-[1.3] transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} src={imgNegroSinCaja} />
-            </div>
-          </div>
-        </div>
+      <div className="absolute left-[11px] size-[380px] top-[630px] rotate-[-3.05deg]">
+        <img alt="Alfajor 24SIETE blanco" className={`absolute inset-0 max-w-none object-cover pointer-events-none size-full transition-[opacity,scale] duration-700 ${night ? "opacity-0 scale-90" : "opacity-100 scale-100"}`} src={imgAlfajorBlanco} />
+        <img alt="Alfajor 24SIETE negro" className={`absolute inset-0 max-w-none object-cover pointer-events-none size-full transition-[opacity,scale] duration-700 ${night ? "opacity-100 scale-[1.12]" : "opacity-0 scale-100"}`} src={imgAlfajorNegro} />
       </div>
       <div className="absolute h-[283.476px] left-[32px] right-[-303px] top-[980px]">
         <div className="-translate-y-1/2 absolute h-[253.152px] left-0 right-[355.87px] top-[calc(50%-15.16px)]">

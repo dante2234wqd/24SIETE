@@ -49,7 +49,7 @@ const LANDING_MOBILE_NAV_ITEMS: NavBarItem[] = [
 // foto del chico (180×251) y FAQS (88×253) escalan juntos para mantener su proporción
 const FOTO_FAQS_SCALE = 1
 
-const BULLETS = ["70G DE DECISIÓN", "MUCHO DULCE DE LECHE.", "CACAO SIN MIEDO.", "BUENOS AIRES, ARGENTINA"]
+const BULLETS = ["70G DE DECISIÓN", "MUCHO DULCE DE LECHE.", "BUENOS AIRES, ARGENTINA"]
 
 export default function Landing247Mobile() {
   const enter = useScrollReveal()

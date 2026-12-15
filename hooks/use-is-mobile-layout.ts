@@ -6,8 +6,8 @@ import { useEffect, useState } from "react"
 const MOBILE_QUERY = "not all and (min-width: 48rem), (max-aspect-ratio: 1/1)"
 
 /** null hasta montar en el cliente (en el servidor no se sabe el tamaño de pantalla). */
-export function useIsMobileLayout(): boolean | null {
-  const [isMobile, setIsMobile] = useState<boolean | null>(null)
+export function useIsMobileLayout(initial: boolean | null = null): boolean | null {
+  const [isMobile, setIsMobile] = useState<boolean | null>(initial)
 
   useEffect(() => {
     const mql = window.matchMedia(MOBILE_QUERY)
