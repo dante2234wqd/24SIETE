@@ -64,6 +64,8 @@ const JSON_LD =
             '@type': 'Organization',
             '@id': `${SITE_URL}/#organization`,
             name: '24SIETE',
+            legalName: 'CABLIER S.A.',
+            taxID: '30-71935074-3',
             url: SITE_URL,
             logo: LOGO_URL,
             email: 'info@24sietealfajor.com.ar',

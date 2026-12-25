@@ -780,7 +780,7 @@ export default function HomeDesktop() {
               <div className="h-[34px] relative shrink-0 w-[166.34px]">
               </div>
             </div>
-            <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%+7px)] top-[calc(50%+286.52px)] w-[292px]">
+            <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%+7px)] top-[calc(50%+297.52px)] w-[292px]">
               <div className="content-start flex flex-wrap gap-[4px_16px] items-start justify-center relative shrink-0">
                 <div className="content-stretch flex flex-col h-[16px] items-start opacity-[0.8] relative shrink-0">
                   <span className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[length:11px] text-white tracking-[0.88px] uppercase whitespace-nowrap">
@@ -803,6 +803,9 @@ export default function HomeDesktop() {
                 </div>
                 <div className="content-stretch flex flex-col h-[16px] items-start opacity-[0.8] relative shrink-0 w-[71px]" />
               </div>
+              <p className="font-[family-name:var(--font-cubano)] leading-[14px] mt-[8px] opacity-[0.6] self-center text-[length:9px] text-center text-white tracking-[0.72px] uppercase whitespace-nowrap">
+                CABLIER S.A. · CUIT 30-71935074-3
+              </p>
             </div>
             <div className="absolute left-[500px] size-[318px] top-[224px]">
               <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgLogo25} />

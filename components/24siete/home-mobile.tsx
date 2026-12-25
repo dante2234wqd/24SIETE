@@ -603,7 +603,7 @@ export default function HomeMobile() {
               <div className="h-[20.59px] relative shrink-0 w-[100.735px]">
               </div>
             </div>
-            <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%+4.46px)] top-[calc(50%+173.25px)] w-[176.834px]">
+            <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-start left-[calc(50%+4.46px)] top-[calc(50%+179.65px)] w-[176.834px]">
               <div className="content-start flex flex-wrap gap-[2.422377586364746px_9.69px] items-start justify-center relative shrink-0">
                 <div className="content-stretch flex flex-col h-[9.69px] items-start opacity-[0.8] relative shrink-0">
                   <span className="[word-break:break-word] flex flex-col font-[family-name:var(--font-cubano)] justify-center leading-[0] not-italic relative shrink-0 text-[6.662px] text-white tracking-[0.5329px] uppercase whitespace-nowrap">
@@ -626,6 +626,9 @@ export default function HomeMobile() {
                 </div>
                 <div className="content-stretch flex flex-col h-[9.69px] items-start opacity-[0.8] relative shrink-0 w-[42.997px]" />
               </div>
+              <p className="font-[family-name:var(--font-cubano)] leading-[8px] mt-[4.8px] opacity-[0.6] self-center text-[5.5px] text-center text-white tracking-[0.44px] uppercase whitespace-nowrap">
+                CABLIER S.A. · CUIT 30-71935074-3
+              </p>
             </div>
           </div>
         </div>
